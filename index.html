@@ -145,6 +145,80 @@ header{height:58px}
 .track-controls{gap:2px}.track-btn{width:22px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* SIZE PASS — slightly larger, same layout and component order */
+.app{width:min(820px,100%)}
+header{height:70px}
+.brand{font-size:14px}
+.brand-mark{width:36px;height:36px;font-size:18px}
+.status-pill{font-size:9px;padding:9px 12px}
+.nav-shell{width:min(560px,100%);margin:16px auto 20px}
+.nav-btn{height:42px;font-size:10px}
+.nav-btn svg{width:16px;height:16px}
+.home-profile{padding:15px 17px;margin-bottom:19px}
+.profile-inline{grid-template-columns:126px minmax(0,1fr);gap:18px}
+.avatar-large{width:126px;height:126px;font-size:60px}
+.info-pill{padding:10px 13px;font-size:9px}
+.info-pill b{font-size:9px}
+.hero-title .top{font-size:clamp(45px,9.2vw,76px)}
+.hero-title .bottom{font-size:clamp(47px,9.7vw,82px)}
+.feature-card{min-height:205px;padding:21px}
+.feature-card h2{font-size:26px}
+.feature-card p{font-size:10px}
+.mini-stat{min-height:96px;padding:17px}
+.mini-stat strong{font-size:30px}
+.mini-stat .mode{font-size:24px}
+.section-label{font-size:9px}
+.action{min-height:39px;font-size:9px;padding:0 15px}
+.est,.muted-meta{font-size:8px}
+.music-bar{min-height:66px;padding:10px 14px}
+.play-btn{width:41px;height:41px}
+.track-title{font-size:10px}
+.track-status{font-size:8px}
+.track-btn{width:32px;height:34px}
+@media(max-width:560px){
+.app{width:100%;padding:0 14px 12px}
+header{height:61px}
+.brand{font-size:11px}
+.brand-mark{width:31px;height:31px;font-size:16px}
+.status-pill{font-size:8px;padding:8px 9px}
+.nav-shell{width:100%;margin:12px auto 15px}
+.nav-btn{height:38px;font-size:8px}
+.nav-btn svg{width:15px;height:15px}
+.home-profile{padding:12px;margin-bottom:15px}
+.profile-inline{grid-template-columns:94px minmax(0,1fr);gap:11px}
+.avatar-large{width:94px;height:94px;font-size:46px}
+.info-pill{padding:8px 10px;font-size:8px}
+.info-pill b{font-size:8px}
+.hero-title .top{font-size:clamp(41px,11.3vw,61px)}
+.hero-title .bottom{font-size:clamp(45px,12.3vw,67px)}
+.feature-card{min-height:186px;padding:14px}
+.feature-card h2{font-size:21px}
+.feature-card p{font-size:8px}
+.mini-stat{min-height:88px;padding:12px}
+.mini-stat strong{font-size:25px}
+.mini-stat .mode{font-size:19px}
+.section-label{font-size:8px}
+.action{min-height:35px;font-size:8px;padding:0 11px}
+.est,.muted-meta{font-size:7px}
+.music-bar{min-height:59px;padding:8px 9px}
+.play-btn{width:36px;height:36px}
+.track-title{font-size:9px}
+.track-status{font-size:7px}
+.track-btn{width:27px;height:30px}
+}
+@media(max-width:370px){
+.profile-inline{grid-template-columns:78px minmax(0,1fr)}
+.avatar-large{width:78px;height:78px;font-size:39px}
+.info-pill{padding:7px 8px}
+.info-pill span,.info-pill b{font-size:6.5px}
+.feature-card{padding:10px}
+.feature-card h2{font-size:18px}
+.mini-stat{padding:9px}
+.mini-stat strong{font-size:21px}
+.track-btn{width:23px}
+}
+
 </style>
 </head>
 <body>
