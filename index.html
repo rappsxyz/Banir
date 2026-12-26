@@ -92,13 +92,44 @@ footer{border-color:#ffffff18}
 .toast{background:rgba(35,35,35,.9);border-color:#ffffff35;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 @media(max-width:760px){.nav-btn.active{background:linear-gradient(120deg,rgba(255,255,255,.2),rgba(255,255,255,.06))}}
 
+
+/* SINGLE SIDEBAR MENU PANEL */
+.workspace{display:flex;flex:1;min-height:0;gap:20px;padding:20px 0 16px}
+.nav{width:205px;flex:none;height:auto;align-self:stretch;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:9px;padding:15px 12px;border:1px solid rgba(255,255,255,.15);border-radius:5px;background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025));backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:inset 0 1px 0 #ffffff14,0 18px 45px #0006}
+.nav-heading{display:flex;align-items:center;gap:10px;padding:5px 5px 17px;margin-bottom:5px;border-bottom:1px solid #ffffff1c}
+.nav-heading-mark{width:34px;height:34px;display:grid;place-items:center;background:linear-gradient(145deg,#eee,#777);color:#111;font:900 20px var(--display);clip-path:polygon(0 0,100% 0,100% 75%,75% 100%,0 100%)}
+.nav-heading b{display:block;font:700 10px var(--mono);letter-spacing:1.3px;color:#eee}
+.nav-heading small{display:block;font:8px var(--mono);letter-spacing:1px;color:#777;margin-top:4px}
+.nav-btn{width:100%;height:47px;min-height:47px;min-width:0;display:flex;align-items:center;gap:12px;padding:0 17px 0 13px;clip-path:polygon(0 0,100% 0,91% 100%,0 100%);border:1px solid #ffffff20;background:rgba(0,0,0,.22);text-align:left;font:700 10px var(--mono);letter-spacing:1.4px}
+.nav-btn:after{right:24px}
+.nav-btn i{margin-left:auto;margin-right:8px;font:normal 12px var(--mono);color:#777;opacity:0;transition:.2s}
+.nav-btn:hover i,.nav-btn.active i{opacity:1;color:#eee}
+.nav-num{font:9px var(--mono);color:#777;letter-spacing:0}
+.nav-btn.active:before{width:2px;background:#eee}
+.nav-meta{margin: auto 0 0;padding:15px 5px 3px;border-top:1px solid #ffffff18;font:8px var(--mono);line-height:1.7;color:#686868;letter-spacing:1px}
+main{flex:1;min-width:0;min-height:0;padding:7px 0}
+footer{height:42px}
+@media(max-width:760px){
+.workspace{flex-direction:column;gap:12px;padding:12px 0 10px}
+.nav{width:100%;height:auto;align-self:auto;flex-direction:row;align-items:center;gap:5px;padding:9px;border-radius:4px;overflow:visible}
+.nav-heading{display:none}
+.nav-btn{flex:1;width:auto;min-width:0;height:39px;min-height:39px;gap:6px;padding:0 8px;font-size:8px;letter-spacing:.7px}
+.nav-btn:after{right:9px}
+.nav-btn i{display:none}
+.nav-num{font-size:8px}
+.nav-meta{display:none}
+main{padding:0;flex:1}
+}
+
 </style>
 </head>
 <body>
 <div class="app">
 <header><a class="brand" href="#" aria-label="Wangsaff Trash home"><span class="brand-icon">W</span><span class="brand-name">WANGSAFF <span>TRASH</span></span></a><div class="header-right"><div class="online"><i></i>ARCHIVE SYSTEM ONLINE</div></div></header>
+<div class="workspace">
 <nav class="nav" aria-label="Main navigation">
-<button class="nav-btn active" data-view="home">01 / HOME</button><button class="nav-btn" data-view="methods">02 / METHODS</button><button class="nav-btn" data-view="developer">03 / DEVELOPER</button><button class="nav-btn" data-view="profile">04 / PROFILE</button><span class="nav-meta">WT — CLASSIFIED ARCHIVE</span>
+<div class="nav-heading"><span class="nav-heading-mark">WT</span><div><b>WORKSPACE</b><small>MAIN MENU / 04</small></div></div>
+<button class="nav-btn active" data-view="home"><span class="nav-num">01</span><span>HOME</span><i>↗</i></button><button class="nav-btn" data-view="methods"><span class="nav-num">02</span><span>METHODS</span><i>↗</i></button><button class="nav-btn" data-view="developer"><span class="nav-num">03</span><span>DEVELOPER</span><i>↗</i></button><button class="nav-btn" data-view="profile"><span class="nav-num">04</span><span>PROFILE</span><i>↗</i></button><span class="nav-meta">WT — CLASSIFIED ARCHIVE</span>
 </nav>
 <main>
 <section class="view active" id="home">
@@ -120,6 +151,7 @@ footer{border-color:#ffffff18}
 <div class="profile-layout"><div class="profile-card"><div class="panel-label">[ CURRENT SESSION ]</div><div class="profile-symbol">?</div><h2>GUEST<br>VISITOR.</h2><p>PUBLIC ACCESS / WT-001</p></div><div class="profile-details"><div><div class="panel-label">[ ACCOUNT DETAILS ]</div><div class="detail-line"><span>Account type</span><b>GUEST</b></div><div class="detail-line"><span>Permission</span><b>READ ARCHIVE</b></div><div class="detail-line"><span>Session</span><b>LOCAL PREVIEW</b></div><div class="detail-line"><span>Authentication</span><b>NOT CONNECTED</b></div></div><p class="note">Your account panel will become active after the secure login system is connected to the Wangsaff Trash API.</p></div></div>
 </section>
 </main>
+</div>
 <footer><span>WANGSAFF TRASH <b>© 2026</b></span><span>BUILT FOR THE ARCHIVE <b>// WT-001</b></span></footer>
 </div>
 <div class="modal-backdrop" id="viewer"><div class="modal"><div class="modal-head"><div class="modal-kicker">ARCHIVE ENTRY / <span id="viewNo">001</span></div><button class="close" data-close="viewer">×</button></div><div class="modal-body"><h2 id="viewTitle">METHOD 01</h2><div class="method-text" id="viewText"></div><div class="modal-actions"><button class="primary" id="copyText">COPY CONTENT ↗</button></div></div></div></div>
