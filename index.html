@@ -144,6 +144,38 @@ main{height:100%;min-height:0;padding-bottom:0;overflow:hidden}
 .method-card:focus-visible,.menu button:focus-visible,.action:focus-visible,.secondary:focus-visible{outline:1px solid #eee;outline-offset:3px}
 @media(max-width:760px){.menu-icon svg{width:15px;height:15px}.method-list{gap:8px}}
 
+
+/* CHAMFERED GLASS NAV BUTTONS */
+.menu button{
+  position:relative;isolation:isolate;overflow:visible;
+  border:0;border-radius:0;background:transparent;
+  clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);
+  transition:filter .2s ease,transform .2s ease;
+}
+.menu button::before,.menu button::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);
+}
+.menu button::before{
+  z-index:-2;
+  background:linear-gradient(125deg,rgba(255,255,255,.58),rgba(255,255,255,.10) 48%,rgba(255,255,255,.34));
+}
+.menu button::after{
+  inset:1.5px;z-index:-1;
+  clip-path:polygon(16.5px 0,100% 0,100% calc(100% - 16.5px),calc(100% - 16.5px) 100%,0 100%,0 16.5px);
+  background:linear-gradient(180deg,rgba(255,255,255,.055),transparent 55%),#0b0b0b;
+}
+.menu button:hover{filter:brightness(1.28);transform:translateY(-1px)}
+.menu button.active::after{
+  background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.035) 70%),#111;
+}
+.menu button.active{border:0;box-shadow:none}
+.menu button:focus-visible{outline:1px solid #fff;outline-offset:3px;clip-path:none}
+@media(max-width:380px){
+  .menu button::before,.menu button::after{clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+  .menu button::after{clip-path:polygon(12.5px 0,100% 0,100% calc(100% - 12.5px),calc(100% - 12.5px) 100%,0 100%,0 12.5px)}
+}
+
 </style>
 </head>
 <body>
