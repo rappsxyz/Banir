@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909"><meta name="description" content="Wangsaff Trash — classified method archive.">
+<title>WANGSAFF TRASH — Classified Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080808;--panel:#101010;--panel2:#151515;--line:#282828;--muted:#777;--text:#f1f1f1;--red:#e32636;--red2:#8f101c;--mono:'DM Mono',monospace;--display:'Barlow Condensed',sans-serif;--body:'Manrope',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:4;background:linear-gradient(90deg,transparent 49.9%,#ffffff08 50%,transparent 50.1%),linear-gradient(#ffffff06 1px,transparent 1px);background-size:100% 100%,100% 5px;opacity:.17}
+a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}.shell{max-width:1240px;margin:auto;padding:0 34px;position:relative;z-index:1}
+.topbar{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:900;letter-spacing:1.6px;font-size:25px}.brand-mark{width:34px;height:34px;background:var(--red);display:grid;place-items:center;clip-path:polygon(0 0,100% 0,100% 72%,72% 100%,0 100%);font-family:var(--display);font-size:20px;color:#fff}
+.brand span:last-child{color:#777}.navright{display:flex;align-items:center;gap:18px}.status{font:10px var(--mono);letter-spacing:1.3px;color:#999;display:flex;align-items:center;gap:8px}.dot{width:7px;height:7px;border-radius:50%;background:#d52d3b;box-shadow:0 0 12px #e32636;display:inline-block}.dev-trigger{border:1px solid #393939;background:#111;color:#ddd;padding:10px 14px;font-size:11px;font-weight:800;letter-spacing:1px;cursor:pointer;transition:.2s}.dev-trigger:hover{border-color:var(--red);color:#fff;box-shadow:0 0 22px #e3263620}
+.hero{padding:76px 0 48px;position:relative}.hero:after{content:"";position:absolute;width:340px;height:340px;right:2%;top:28px;background:radial-gradient(circle,#9e172326,transparent 68%);pointer-events:none}
+.eyebrow{font:10px var(--mono);color:var(--red);letter-spacing:3px;text-transform:uppercase;display:flex;align-items:center;gap:12px}.eyebrow:before{content:"";width:28px;height:1px;background:var(--red)}
+h1{font:900 clamp(68px,11vw,132px)/.78 var(--display);letter-spacing:-2px;margin:24px 0 20px;text-transform:uppercase;position:relative;z-index:1}h1 .outline{color:transparent;-webkit-text-stroke:1px #777}h1 .red{color:var(--red);text-shadow:5px 5px 0 #4a0b11}
+.hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}.hero-copy{max-width:480px;color:#8d8d8d;font-size:13px;line-height:1.8}.hero-copy b{color:#ddd;font-weight:700}.hero-index{font:11px var(--mono);color:#626262;text-align:right;line-height:1.9}.hero-index strong{display:block;color:#e4e4e4;font-size:23px;font-weight:400}
+.rule{height:1px;background:linear-gradient(90deg,var(--red),#343434 40%,transparent);margin:26px 0 34px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.section-title{font:800 27px var(--display);letter-spacing:1px}.section-title small{font:10px var(--mono);color:#777;letter-spacing:1px;margin-left:10px}.count{font:10px var(--mono);color:#777}
+.content-grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:22px;padding-bottom:80px}.method-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+.method-card{position:relative;min-height:158px;background:linear-gradient(135deg,#151515,#0d0d0d 70%);border:1px solid #292929;padding:20px 20px 18px;text-align:left;color:var(--text);cursor:pointer;overflow:hidden;transition:transform .25s,border-color .25s,background .25s}
+.method-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:#373737;transition:.25s}.method-card:after{content:"";position:absolute;right:-28px;top:-45px;width:120px;height:120px;border:1px solid #ffffff08;transform:rotate(45deg);transition:.35s}
+.method-card:hover{transform:translateY(-3px);border-color:#703039;background:linear-gradient(135deg,#1a1112,#101010)}.method-card:hover:before{background:var(--red);box-shadow:0 0 18px var(--red)}.method-card:hover:after{right:-10px;top:-30px;border-color:#e3263628}
+.card-top{display:flex;justify-content:space-between;align-items:center;font:10px var(--mono);color:#777}.card-no{color:var(--red);letter-spacing:1px}.card-tag{border:1px solid #303030;padding:4px 7px;font-size:9px;letter-spacing:1px}
+.card-title{font:800 31px/.95 var(--display);text-transform:uppercase;margin:25px 0 10px;letter-spacing:.5px}.card-desc{font-size:11px;color:#777;max-width:80%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card-foot{position:absolute;bottom:17px;right:18px;font:10px var(--mono);color:#555}
+.side-panel{border:1px solid #292929;background:linear-gradient(160deg,#121212,#0c0c0c);padding:20px;height:max-content;position:relative}.side-panel:before{content:"";position:absolute;top:-1px;left:20px;width:44px;height:2px;background:var(--red)}.side-label{font:10px var(--mono);color:var(--red);letter-spacing:2px}.side-panel h3{font:800 25px var(--display);margin:18px 0 9px}.side-panel p{font-size:11px;line-height:1.8;color:#777;margin:0}.side-stat{display:flex;justify-content:space-between;border-top:1px solid #282828;margin-top:20px;padding-top:14px;font:10px var(--mono);color:#777}.side-stat b{color:#ddd;font-weight:500}
+.search-wrap{display:flex;gap:8px;margin-bottom:15px}.search{width:100%;background:#0e0e0e;border:1px solid #292929;padding:12px 14px;color:#eee;outline:none;font:11px var(--mono)}.search:focus{border-color:#87303a}.search::placeholder{color:#555}
+.empty{grid-column:1/-1;border:1px dashed #333;padding:50px 20px;text-align:center;color:#666;font:11px var(--mono);letter-spacing:1px}
+.footer{border-top:1px solid #252525;padding:20px 0 28px;display:flex;justify-content:space-between;gap:15px;color:#555;font:9px var(--mono);letter-spacing:1px}.footer b{color:#999;font-weight:500}
+.modal-backdrop{position:fixed;inset:0;background:#000c;backdrop-filter:blur(9px);z-index:20;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex;animation:fade .2s}.modal{width:min(650px,100%);background:#101010;border:1px solid #383838;box-shadow:0 20px 90px #000;padding:0;position:relative;animation:rise .25s}.modal-head{padding:20px 24px;border-bottom:1px solid #2a2a2a;display:flex;justify-content:space-between;align-items:center}.modal-kicker{font:10px var(--mono);color:var(--red);letter-spacing:2px}.close{background:none;border:1px solid #333;color:#aaa;width:32px;height:32px;cursor:pointer}.modal-body{padding:25px 24px 28px}.modal h2{font:800 42px/.95 var(--display);margin:0 0 18px}.method-text{white-space:pre-wrap;line-height:1.9;color:#bdbdbd;font-size:13px;max-height:50vh;overflow:auto;border-left:2px solid var(--red);padding:3px 0 3px 17px}.modal-actions{display:flex;justify-content:flex-end;margin-top:24px}.copy-btn,.primary-btn{background:var(--red);color:white;border:0;padding:12px 17px;font-size:10px;font-weight:800;letter-spacing:1px;cursor:pointer}.copy-btn:hover,.primary-btn:hover{background:#ff3042}
+.dev-modal{width:min(620px,100%)}.field{margin:0 0 15px}.field label{display:block;font:10px var(--mono);color:#888;letter-spacing:1px;margin-bottom:8px}.field input,.field textarea{width:100%;background:#090909;border:1px solid #303030;color:#eee;padding:12px;outline:none;font-size:12px}.field textarea{min-height:150px;resize:vertical;line-height:1.7}.field input:focus,.field textarea:focus{border-color:var(--red)}.dev-note{font-size:10px;color:#777;line-height:1.7;margin:12px 0 18px}.dev-actions{display:flex;justify-content:space-between;align-items:center;gap:12px}.ghost-btn{background:none;border:1px solid #3a3a3a;color:#aaa;padding:11px 14px;font-size:10px;cursor:pointer}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#171717;border:1px solid #3b3b3b;color:#eee;padding:12px 18px;font:10px var(--mono);z-index:50;opacity:0;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes rise{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@media(max-width:760px){.shell{padding:0 18px}.topbar{height:65px}.brand{font-size:21px}.status{display:none}.hero{padding:64px 0 35px}h1{font-size:clamp(65px,17vw,104px)}.hero-bottom{align-items:flex-start}.hero-index{font-size:9px}.content-grid{grid-template-columns:1fr}.side-panel{order:-1}.side-panel h3{margin-top:10px}.side-stat{margin-top:13px}.method-list{grid-template-columns:1fr}.method-card{min-height:145px}.footer{font-size:8px}.hero-copy{font-size:12px}}
+@media(min-width:761px) and (max-width:980px){.content-grid{grid-template-columns:minmax(0,1fr) 240px}.method-list{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+<a class="brand" href="#"><span class="brand-mark">W</span><span>WANGSAFF <span>TRASH</span></span></a>
+<div class="navright"><div class="status"><i class="dot"></i> ARCHIVE SYSTEM ONLINE</div><button class="dev-trigger" id="openDev">DEVELOPER ACCESS ↗</button></div>
+</header>
+<main>
+<section class="hero">
+<div class="eyebrow">RESTRICTED DIGITAL ARCHIVE / WT-001</div>
+<h1>WANGSAFF<br><span class="outline">TR</span><span class="red">ASH.</span></h1>
+<div class="hero-bottom"><div class="hero-copy">A private collection of <b>methods &amp; text archives.</b><br>Choose an entry to reveal its contents. Handle the information responsibly.</div><div class="hero-index">ARCHIVE INDEX<strong>01 / <span id="heroCount">03</span></strong>EST. MMXXVI</div></div>
+</section>
+<div class="rule"></div>
+<section>
+<div class="section-head"><div class="section-title">METHOD DATABASE <small>// AVAILABLE ENTRIES</small></div><div class="count" id="entryCount">03 ENTRIES</div></div>
+<div class="content-grid">
+<div>
+<div class="search-wrap"><input id="searchInput" class="search" type="search" placeholder="SEARCH METHOD / KEYWORD..."></div>
+<div class="method-list" id="methodList"></div>
+</div>
+<aside class="side-panel"><div class="side-label">[ SYSTEM NOTE ]</div><h3>NO TRACE.<br>JUST TEXT.</h3><p>Every entry is stored as a text-based record. Select a method card to inspect its contents in the archive viewer.</p><div class="side-stat"><span>DATABASE STATUS</span><b><i class="dot"></i> LOCAL PREVIEW</b></div><div class="side-stat"><span>ACCESS LEVEL</span><b>PUBLIC VIEW</b></div><div class="side-stat"><span>INTERFACE</span><b>WT / 1.0.0</b></div></aside>
+</div>
+</section>
+</main>
+<footer class="footer"><span>WANGSAFF TRASH <b>© 2026</b></span><span>BUILT FOR THE ARCHIVE <b>// WT-001</b></span></footer>
+</div>
+<div class="modal-backdrop" id="viewer"><div class="modal"><div class="modal-head"><div class="modal-kicker">ARCHIVE ENTRY / <span id="viewNo">001</span></div><button class="close" data-close="viewer">×</button></div><div class="modal-body"><h2 id="viewTitle">METHOD 01</h2><div class="method-text" id="viewText"></div><div class="modal-actions"><button class="copy-btn" id="copyText">COPY CONTENT ↗</button></div></div></div></div>
+<div class="modal-backdrop" id="developer"><div class="modal dev-modal"><div class="modal-head"><div class="modal-kicker">DEVELOPER CONSOLE / PREVIEW MODE</div><button class="close" data-close="developer">×</button></div><div class="modal-body"><h2>ADD NEW<br>METHOD.</h2><div class="field"><label>METHOD TITLE</label><input id="newTitle" maxlength="48" placeholder="Example: Method 04"></div><div class="field"><label>SHORT DESCRIPTION</label><input id="newDesc" maxlength="90" placeholder="Short description for the method card"></div><div class="field"><label>METHOD CONTENT / TEXT</label><textarea id="newContent" placeholder="Write the text that will appear when this method is selected..."></textarea></div><p class="dev-note">Preview mode only: entries are saved in this browser using local storage. GitHub JSON database and secure developer authentication will be connected in the next stage.</p><div class="dev-actions"><button class="ghost-btn" id="resetDemo">RESET DEMO DATA</button><button class="primary-btn" id="saveMethod">SAVE METHOD ↗</button></div></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const seed=[
+{id:1,title:"METHOD 01",desc:"The first archived entry.",content:"This is a sample archive entry.\n\nDeveloper-added text will appear here when a method is selected.\n\nReplace this sample content from the developer console."},
+{id:2,title:"METHOD 02",desc:"A second entry in the archive.",content:"ARCHIVE ENTRY 002\n\nThis is placeholder content for the visual prototype. The real method text will be loaded from the GitHub JSON database in the next development stage."},
+{id:3,title:"METHOD 03",desc:"The archive continues.",content:"ARCHIVE ENTRY 003\n\nThis area displays the full text attached to the selected method. Long text is supported and can be copied from the viewer."}
+];
+const STORE="wangsaff-trash-preview-v1";
+let methods=[];let activeText="";
+const $=id=>document.getElementById(id);
+function load(){try{const saved=JSON.parse(localStorage.getItem(STORE));methods=Array.isArray(saved)?saved:seed.map(x=>({...x}));}catch{methods=seed.map(x=>({...x}));}}
+function persist(){localStorage.setItem(STORE,JSON.stringify(methods));}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function render(){const q=$("searchInput").value.trim().toLowerCase();const list=methods.filter(m=>(m.title+" "+m.desc+" "+m.content).toLowerCase().includes(q));$("methodList").innerHTML=list.length?list.map((m)=>{const n=String(m.id).padStart(3,"0");return '<button class="method-card" data-id="'+m.id+'"><div class="card-top"><span class="card-no">ENTRY / '+n+'</span><span class="card-tag">TEXT FILE</span></div><div class="card-title">'+esc(m.title)+'</div><div class="card-desc">'+esc(m.desc||"No description provided.")+'</div><div class="card-foot">OPEN ↗</div></button>'}).join(""):'<div class="empty">NO MATCHING ENTRY FOUND // 404</div>';$("entryCount").textContent=String(methods.length).padStart(2,"0")+" ENTRIES";$("heroCount").textContent=String(methods.length).padStart(2,"0");}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2200)}
+function show(id){const m=methods.find(x=>x.id===Number(id));if(!m)return;$("viewNo").textContent=String(m.id).padStart(3,"0");$("viewTitle").textContent=m.title;$("viewText").textContent=m.content;activeText=m.content;$("viewer").classList.add("show")}
+$("methodList").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)show(b.dataset.id)});
+$("searchInput").addEventListener("input",render);
+$("openDev").addEventListener("click",()=>$("developer").classList.add("show"));
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>$ (b.dataset.close).classList.remove("show")));
+document.querySelectorAll(".modal-backdrop").forEach(b=>b.addEventListener("click",e=>{if(e.target===b)b.classList.remove("show")}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal-backdrop").forEach(m=>m.classList.remove("show"))});
+$("copyText").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(activeText);toast("CONTENT COPIED TO CLIPBOARD")}catch{toast("COPY NOT AVAILABLE IN THIS BROWSER")}});
+$("saveMethod").addEventListener("click",()=>{const title=$("newTitle").value.trim(),desc=$("newDesc").value.trim(),content=$("newContent").value.trim();if(!title||!content){toast("TITLE AND CONTENT ARE REQUIRED");return}const id=methods.reduce((n,m)=>Math.max(n,Number(m.id)||0),0)+1;methods.push({id,title,desc,content});persist();render();$("newTitle").value=$("newDesc").value=$("newContent").value="";$("developer").classList.remove("show");toast("METHOD ADDED TO LOCAL PREVIEW")});
+$("resetDemo").addEventListener("click",()=>{if(!confirm("Reset all preview methods to the original sample data?"))return;methods=seed.map(x=>({...x}));persist();render();toast("DEMO DATA RESET")});
+load();render();
+</script>
+</body></html>
