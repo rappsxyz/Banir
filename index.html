@@ -7,7 +7,7 @@
 <title>Wangsaff Trash — Enforcement Archive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@800&family=JetBrains+Mono:wght@400&family=Pirata+One&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#070707;--panel:#101010;--panel2:#171717;--line:rgba(255,255,255,.12);--text:#f4f4f4;--muted:#8a8a8a;--mono:'JetBrains Mono',monospace;--head:'Inter',sans-serif;--cut:16px}
 *{box-sizing:border-box}
@@ -217,6 +217,23 @@ header{height:61px}
 .mini-stat{padding:9px}
 .mini-stat strong{font-size:21px}
 .track-btn{width:23px}
+}
+
+
+/* Gothic horror treatment for the centered WANGSAFF / TRASH title */
+.hero-title .top,.hero-title .bottom{
+  font-family:'Pirata One',serif;
+  font-weight:400;
+  letter-spacing:1px;
+  line-height:.86;
+  -webkit-text-stroke:.35px currentColor;
+  text-shadow:0 2px 0 rgba(255,255,255,.12),0 7px 22px rgba(255,255,255,.09),2px 3px 0 rgba(0,0,0,.9);
+}
+.hero-title .top{color:#f0f0f0;letter-spacing:1.5px}
+.hero-title .bottom{color:#858585;letter-spacing:2px}
+@media(max-width:560px){
+  .hero-title .top{letter-spacing:1px}
+  .hero-title .bottom{letter-spacing:1.5px}
 }
 
 </style>
