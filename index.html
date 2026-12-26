@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070707">
-<title>Wangsaff Trash — Local Archive</title>
+<title>Wangsaff Trash — Enforcement Archive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
@@ -151,7 +151,7 @@ header{height:58px}
 <div class="app">
 <header>
   <div class="brand"><span class="brand-mark">W</span><span class="brand-name">WANGSAFF <span>TRASH</span></span></div>
-  <div class="status-pill"><i class="status-dot"></i>LOCAL PREVIEW</div>
+  <div class="status-pill"><i class="status-dot"></i>REVIEW SYSTEM / PREVIEW</div>
 </header>
 <div class="nav-shell"><nav aria-label="Menu utama">
   <span class="glider" id="glider"></span>
@@ -163,70 +163,70 @@ header{height:58px}
 <main>
 <section class="view active" id="home">
   <div class="home-profile chamfer">
-    <div class="section-label">BERANDA / PROFILE</div>
+    <div class="section-label">CASE MONITOR / PERFIL</div>
     <div class="profile-inline">
       <div class="avatar-large">W</div>
       <div class="pill-stack">
-        <div class="info-pill"><span>Account type</span><b>GUEST VISITOR</b></div>
-        <div class="info-pill"><span>Permission</span><b>READ ARCHIVE</b></div>
-        <div class="info-pill"><span>Session</span><b>LOCAL PREVIEW</b></div>
+        <div class="info-pill"><span>Access level</span><b>GUEST VISITOR</b></div>
+        <div class="info-pill"><span>Permission</span><b>REVIEW ONLY</b></div>
+        <div class="info-pill"><span>Session</span><b>UNDER OBSERVATION</b></div>
       </div>
     </div>
   </div>
   <h1 class="hero-title"><span class="top">WANGSAFF</span><span class="bottom">TRASH</span></h1>
   <div class="bento">
     <article class="feature-card chamfer">
-      <div><div class="section-label">TEXT COLLECTION / 2026</div><h2>LESS NOISE,<br>MORE TEXT.</h2><p>Kumpulan teks dalam satu ruang arsip yang ringkas. Jelajahi, simpan, dan kelola methods dari satu tempat.</p></div>
-      <div class="feature-foot"><button class="action" data-go="methods">BUKA METHODS →</button><span class="est">EST. 2026</span></div>
+      <div><div class="section-label">COMPLIANCE DIVISION / 2026</div><h2>VIOLATIONS<br>LEAVE A TRACE.</h2><p>Setiap laporan harus melewati pemeriksaan. Evidence first. No assumptions. La revisión decide what happens next.</p></div>
+      <div class="feature-foot"><button class="action" data-go="methods">BUKA METHODS →</button><span class="est">EVIDENCE OVER RUMORS</span></div>
     </article>
     <div class="side-stats">
-      <article class="mini-stat chamfer"><span class="section-label">TOTAL METHODS</span><strong id="homeCount">03</strong></article>
-      <article class="mini-stat chamfer"><span class="section-label">MODE</span><strong class="mode">LOCAL</strong></article>
+      <article class="mini-stat chamfer"><span class="section-label">ARCHIVE ENTRIES</span><strong id="homeCount">03</strong></article>
+      <article class="mini-stat chamfer"><span class="section-label">SYSTEM STATUS</span><strong class="mode">WATCHING</strong></article>
     </div>
   </div>
 </section>
 <section class="view" id="methods">
-  <div class="view-heading"><div><div class="section-label">DATABASE / TEXT COLLECTION</div><h1>Methods</h1></div><span class="muted-meta" id="entryCount">03 METHODS</span></div>
-  <input class="search" id="searchInput" type="search" placeholder="Cari method..." autocomplete="off">
+  <div class="view-heading"><div><div class="section-label">REVIEW FILES / ARCHIVO</div><h1>Methods</h1></div><span class="muted-meta" id="entryCount">03 METHODS</span></div>
+  <input class="search" id="searchInput" type="search" placeholder="Search case reference..." autocomplete="off">
   <div class="method-list" id="methodList"></div>
 </section>
 <section class="view" id="developer">
-  <div class="view-heading"><div><div class="section-label">CONTROL PANEL</div><h1>Developer</h1></div><span class="muted-meta">LOCAL PREVIEW</span></div>
+  <div class="view-heading"><div><div class="section-label">INTERNAL ACCESS / CONTROL</div><h1>Developer</h1></div><span class="muted-meta">LOCAL PREVIEW</span></div>
   <div class="profile-grid">
-    <article class="profile-card chamfer"><div class="section-label">DEVELOPER ACCESS</div><div class="avatar-large">W</div><h2>Developer Console</h2><p>Kelola method yang tampil di halaman arsip.</p><button class="action" id="openDev">＋ TAMBAH METHOD</button></article>
-    <article class="details-card chamfer"><div class="section-label">STATUS FITUR</div><div class="detail"><span>Tambah method</span><b>AVAILABLE</b></div><div class="detail"><span>Local storage</span><b>CONNECTED</b></div><div class="detail"><span>GitHub database</span><b>NOT CONNECTED</b></div><div class="detail"><span>Secure login</span><b>NOT CONNECTED</b></div><p class="note">Method yang dibuat saat ini hanya tersimpan di browser ini. Database GitHub dan autentikasi belum dihubungkan.</p></article>
+    <article class="profile-card chamfer"><div class="section-label">AUTHORIZED PERSONNEL</div><div class="avatar-large">W</div><h2>Case Console</h2><p>Maintain archive references and review documentation. Cada registro debe tener contexto verificable.</p><button class="action" id="openDev">＋ ADD ENTRY</button></article>
+    <article class="details-card chamfer"><div class="section-label">SYSTEM INTEGRITY</div><div class="detail"><span>Archive entries</span><b>AVAILABLE</b></div><div class="detail"><span>Local archive</span><b>CONNECTED</b></div><div class="detail"><span>Remote database</span><b>OFFLINE</b></div><div class="detail"><span>Identity verification</span><b>NOT CONNECTED</b></div><p class="note">LOCAL MODE ONLY. Entries stay in this browser. No number is actioned here; reports require proper evidence and platform review.</p></article>
   </div>
 </section>
 <section class="view" id="profile">
-  <div class="view-heading"><div><div class="section-label">ACCOUNT / SESSION</div><h1>Profile</h1></div><span class="muted-meta">GUEST SESSION</span></div>
+  <div class="view-heading"><div><div class="section-label">IDENTITY / SESSION</div><h1>Profile</h1></div><span class="muted-meta">UNVERIFIED SESSION</span></div>
   <div class="profile-grid">
-    <article class="profile-card chamfer"><div class="section-label">CURRENT SESSION</div><div class="avatar-large">W</div><h2>Guest Visitor</h2><p>PUBLIC ACCESS</p></article>
-    <article class="details-card chamfer"><div class="section-label">ACCOUNT DETAILS</div><div class="detail"><span>Account type</span><b>GUEST VISITOR</b></div><div class="detail"><span>Permission</span><b>READ ARCHIVE</b></div><div class="detail"><span>Session</span><b>LOCAL PREVIEW</b></div><p class="note">Panel akun akan aktif setelah sistem login dihubungkan.</p></article>
+    <article class="profile-card chamfer"><div class="section-label">CURRENT IDENTITY</div><div class="avatar-large">W</div><h2>Guest Visitor</h2><p>LIMITED ACCESS · ACCESO LIMITADO</p></article>
+    <article class="details-card chamfer"><div class="section-label">ACCESS RECORD</div><div class="detail"><span>Account type</span><b>GUEST VISITOR</b></div><div class="detail"><span>Permission</span><b>READ ARCHIVE</b></div><div class="detail"><span>Session</span><b>LOCAL PREVIEW</b></div><p class="note">Identity not verified. No elevated permissions granted. Sin verificación, no hay autoridad.</p></article>
   </div>
 </section>
 </main>
 <div class="music-wrap"><div class="music-bar" id="musicBar">
   <button class="play-btn" id="playMusic" aria-label="Play music"><svg id="playIcon" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></svg></button>
-  <div class="track-info"><div class="track-title" id="trackTitle">MONOCHROME / AMBIENT 01</div><div class="track-status" id="trackStatus">AMBIENT SYNTH · PAUSED</div></div>
+  <div class="track-info"><div class="track-title" id="trackTitle">THE REVIEW / AMBIENT 01</div><div class="track-status" id="trackStatus">AMBIENT SYNTH · PAUSED</div></div>
   <div class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="track-controls"><button class="track-btn" id="prevTrack" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 6l-10 6 10 6z"/></svg></button><button class="track-btn" id="nextTrack" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 6l10 6-10 6z"/></svg></button></div>
 </div></div>
 </div>
-<div class="modal-bg" id="viewer"><div class="modal"><div class="modal-inner"><div class="modal-head"><span>METHOD DETAILS</span><button class="close" data-close="viewer">×</button></div><div class="modal-body"><h2 id="viewTitle"></h2><div class="method-text" id="viewText"></div><div class="modal-actions"><button class="action" id="copyText">COPY TEXT</button></div></div></div></div></div>
-<div class="modal-bg" id="devModal"><div class="modal"><div class="modal-inner"><div class="modal-head"><span>DEVELOPER CONSOLE</span><button class="close" data-close="devModal">×</button></div><div class="modal-body"><h2>Tambah Method</h2><div class="field"><label for="newTitle">JUDUL METHOD</label><input id="newTitle" maxlength="48" placeholder="Nama method"></div><div class="field"><label for="newDesc">DESKRIPSI</label><input id="newDesc" maxlength="90" placeholder="Deskripsi singkat"></div><div class="field"><label for="newContent">ISI METHOD</label><textarea id="newContent" placeholder="Tulis isi method..."></textarea></div><p class="note">Data masih disimpan secara lokal di browser.</p><div class="modal-actions"><button class="secondary" id="resetDemo">RESET DEMO</button><button class="action" id="saveMethod">SIMPAN METHOD</button></div></div></div></div></div>
+<div class="modal-bg" id="viewer"><div class="modal"><div class="modal-inner"><div class="modal-head"><span>ARCHIVE RECORD</span><button class="close" data-close="viewer">×</button></div><div class="modal-body"><h2 id="viewTitle"></h2><div class="method-text" id="viewText"></div><div class="modal-actions"><button class="action" id="copyText">COPY TEXT</button></div></div></div></div></div>
+<div class="modal-bg" id="devModal"><div class="modal"><div class="modal-inner"><div class="modal-head"><span>ENTRY MANAGEMENT</span><button class="close" data-close="devModal">×</button></div><div class="modal-body"><h2>New Archive Entry</h2><div class="field"><label for="newTitle">ENTRY TITLE</label><input id="newTitle" maxlength="48" placeholder="Case reference title"></div><div class="field"><label for="newDesc">CASE SUMMARY</label><input id="newDesc" maxlength="90" placeholder="Short context / resumen"></div><div class="field"><label for="newContent">ARCHIVE CONTENT</label><textarea id="newContent" placeholder="Add verified documentation..."></textarea></div><p class="note">LOCAL STORAGE ONLY. Keep entries factual, relevant, and evidence-based.</p><div class="modal-actions"><button class="secondary" id="resetDemo">RESET ARCHIVE</button><button class="action" id="saveMethod">SAVE ENTRY</button></div></div></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const seed=[
-{id:1,title:"METHOD 01",desc:"The first archived entry.",content:"This is a sample archive entry.\n\nDeveloper-added text will appear here when a method is selected.\n\nReplace this sample content from the developer console."},
-{id:2,title:"METHOD 02",desc:"A second entry in the archive.",content:"ARCHIVE ENTRY 002\n\nThis is placeholder content for the visual prototype."},
-{id:3,title:"METHOD 03",desc:"The archive continues.",content:"ARCHIVE ENTRY 003\n\nThis area displays the full text attached to the selected method."}
+{id:1,title:"METHOD 01",desc:"Pending archive documentation.",content:"ARCHIVE ENTRY 01\n\nNo documentation has been added yet.\n\nAwaiting content supplied by the archive maintainer."},
+{id:2,title:"METHOD 02",desc:"Review record awaiting content.",content:"ARCHIVE ENTRY 02\n\nNo record attached. Awaiting maintainer documentation."},
+{id:3,title:"METHOD 03",desc:"Third archive reference.",content:"ARCHIVE ENTRY 03\n\nThis record is currently empty. Add relevant documentation when ready."}
 ];
 const STORE="wangsaff-trash-preview-v1";let methods=[],activeText="",toastTimer;
 const $=id=>document.getElementById(id);
 function load(){try{const data=JSON.parse(localStorage.getItem(STORE));methods=Array.isArray(data)?data:seed.map(x=>({...x}))}catch{methods=seed.map(x=>({...x}))}}
 function save(){try{localStorage.setItem(STORE,JSON.stringify(methods));return true}catch{return false}}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function render(){const q=$("searchInput").value.trim().toLowerCase();const found=methods.filter(m=>(m.title+" "+m.desc+" "+m.content).toLowerCase().includes(q));$("methodList").innerHTML=found.length?found.map(m=>'<button class="method-card chamfer" data-id="'+Number(m.id)+'"><div class="card-meta">METHOD / '+String(m.id).padStart(2,"0")+'</div><div class="card-title">'+esc(m.title)+'</div><div class="card-desc">'+esc(m.desc||"No description")+'</div></button>').join(""):'<div class="empty">Tidak ada method yang cocok.</div>';$("entryCount").textContent=methods.length+" METHODS";$("homeCount").textContent=String(methods.length).padStart(2,"0")}
+function render(){const q=$("searchInput").value.trim().toLowerCase();const found=methods.filter(m=>(m.title+" "+m.desc+" "+m.content).toLowerCase().includes(q));$("methodList").innerHTML=found.length?found.map(m=>'<button class="method-card chamfer" data-id="'+Number(m.id)+'"><div class="card-meta">METHOD / '+String(m.id).padStart(2,"0")+'</div><div class="card-title">'+esc(m.title)+'</div><div class="card-desc">'+esc(m.desc||"No description")+'</div></button>').join(""):'<div class="empty">NO MATCHING RECORD. No hay registros coincidentes.</div>';$("entryCount").textContent=methods.length+" METHODS";$("homeCount").textContent=String(methods.length).padStart(2,"0")}
 function go(name){const names=["home","methods","developer","profile"];const index=Math.max(0,names.indexOf(name));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));document.querySelectorAll(".nav-btn").forEach((b,i)=>b.classList.toggle("active",i===index));const nav=document.querySelector("nav");const step=(nav.clientWidth-10-9)/4+3;$("glider").style.transform="translateX("+(index*step)+"px)";if(name==="methods")render()}
 function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2100)}
 function showMethod(id){const m=methods.find(x=>x.id===Number(id));if(!m)return;$("viewTitle").textContent=m.title;$("viewText").textContent=m.content;activeText=m.content;$("viewer").classList.add("show")}
@@ -238,9 +238,9 @@ $("openDev").addEventListener("click",()=>$("devModal").classList.add("show"));
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>$ (b.dataset.close).classList.remove("show")));
 document.querySelectorAll(".modal-bg").forEach(bg=>bg.addEventListener("click",e=>{if(e.target===bg)bg.classList.remove("show")}));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal-bg").forEach(m=>m.classList.remove("show"))});
-$("copyText").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(activeText);toast("Text berhasil disalin")}catch{toast("Clipboard tidak tersedia")}});
-$("saveMethod").addEventListener("click",()=>{const title=$("newTitle").value.trim(),desc=$("newDesc").value.trim(),content=$("newContent").value.trim();if(!title||!content){toast("Judul dan isi wajib diisi");return}const id=methods.reduce((n,m)=>Math.max(n,Number(m.id)||0),0)+1;methods.push({id,title,desc,content});if(!save()){methods.pop();toast("Penyimpanan browser gagal");return}render();$("newTitle").value=$("newDesc").value=$("newContent").value="";$("devModal").classList.remove("show");go("methods");toast("Method berhasil disimpan")});
-$("resetDemo").addEventListener("click",()=>{methods=seed.map(x=>({...x}));if(!save()){toast("Penyimpanan browser gagal");return}render();toast("Data demo dikembalikan")});
+$("copyText").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(activeText);toast("Record copied / Registro copiado")}catch{toast("Clipboard tidak tersedia")}});
+$("saveMethod").addEventListener("click",()=>{const title=$("newTitle").value.trim(),desc=$("newDesc").value.trim(),content=$("newContent").value.trim();if(!title||!content){toast("Judul dan isi wajib diisi");return}const id=methods.reduce((n,m)=>Math.max(n,Number(m.id)||0),0)+1;methods.push({id,title,desc,content});if(!save()){methods.pop();toast("Penyimpanan browser gagal");return}render();$("newTitle").value=$("newDesc").value=$("newContent").value="";$("devModal").classList.remove("show");go("methods");toast("Entry saved / Registro archivado")});
+$("resetDemo").addEventListener("click",()=>{methods=seed.map(x=>({...x}));if(!save()){toast("Penyimpanan browser gagal");return}render();toast("Archive reset / Archivo reiniciado")});
 // Ambient synth: generated locally with Web Audio API; no external audio file.
 const tracks=[{name:"MONOCHROME / AMBIENT 01",freq:110},{name:"DARK ROOM / AMBIENT 02",freq:130.81},{name:"AFTER HOURS / AMBIENT 03",freq:98}];let trackIndex=0,audioCtx=null,master=null,oscillators=[],playing=false;
 function setTrackLabel(){$("trackTitle").textContent=tracks[trackIndex].name}
