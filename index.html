@@ -1,183 +1,182 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080808"><meta name="description" content="Wangsaff Trash — private text archive">
-<title>WANGSAFF TRASH — Archive</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>Wangsaff Trash</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#080808;--panel:#101010;--panel2:#151515;--line:#292929;--muted:#777;--text:#f2f2f2;--red:#a92735;--red2:#651923;--mono:'DM Mono',monospace;--display:'Barlow Condensed',sans-serif;--body:'Manrope',sans-serif}
-*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden}body{background:radial-gradient(ellipse at 82% 8%,#241114 0,transparent 30%),var(--bg);color:var(--text);font-family:var(--body)}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.1;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")}
-button,input,textarea{font:inherit}button{color:inherit}.app{height:100dvh;max-width:1440px;margin:auto;padding:0 42px;display:flex;flex-direction:column;position:relative;z-index:1}
-header{height:82px;flex:none;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #242424}
-.brand{display:flex;align-items:center;gap:12px;font:900 24px var(--display);letter-spacing:1.5px}.brand-icon{width:37px;height:37px;display:grid;place-items:center;background:linear-gradient(145deg,#b33440,#50151c);clip-path:polygon(0 0,100% 0,100% 72%,72% 100%,0 100%);font-size:23px}.brand-name span{color:#777}
-.header-right{display:flex;align-items:center;gap:22px}.online{font:9px var(--mono);letter-spacing:1.5px;color:#858585}.online i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#a92a38;margin-right:8px;box-shadow:0 0 10px #a92a38}
-.nav{height:74px;flex:none;display:flex;align-items:center;gap:7px;border-bottom:1px solid #242424}
-.nav-btn{height:39px;min-width:112px;padding:0 24px 0 20px;border:1px solid #292929;background:#101010;clip-path:polygon(0 0,100% 0,88% 100%,0 100%);font:700 11px var(--mono);letter-spacing:1.1px;color:#888;text-align:left;cursor:pointer;position:relative;transition:background .25s,color .25s,transform .25s}
-.nav-btn:after{content:"";position:absolute;right:11px;top:0;height:100%;width:1px;background:#383838;transform:skew(-17deg)}
-.nav-btn:hover{color:#eee;background:#191919;transform:translateY(-2px)}
-.nav-btn.active{color:#fff;background:linear-gradient(110deg,#512027,#211315 76%);border-color:#67303a}
-.nav-btn.active:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#bd3a49}
-.nav-meta{margin-left:auto;font:9px var(--mono);color:#5e5e5e;letter-spacing:1px}
-main{flex:1;min-height:0;position:relative;padding:27px 0 24px}
-.view{height:100%;display:none;animation:viewIn .38s cubic-bezier(.2,.75,.2,1);min-height:0}.view.active{display:flex;flex-direction:column}
-@keyframes viewIn{from{opacity:0;transform:translateY(10px) skewY(.5deg)}to{opacity:1;transform:none}}
-.kicker{font:10px var(--mono);color:#a83a46;letter-spacing:2.5px;display:flex;align-items:center;gap:10px}.kicker:before{content:"";height:1px;width:25px;background:#a83a46}
-.home-layout{height:100%;display:grid;grid-template-columns:1.35fr .65fr;gap:22px;min-height:0}
-.hero-card{position:relative;overflow:hidden;border:1px solid #292929;background:linear-gradient(125deg,#151515,#0b0b0b 70%);padding:clamp(24px,4vw,54px);display:flex;flex-direction:column;justify-content:space-between}
-.hero-card:after{content:"WT";position:absolute;right:-12px;bottom:-78px;font:900 clamp(190px,29vw,390px)/.8 var(--display);color:#ffffff05;letter-spacing:-15px;pointer-events:none}
-.hero-card:before{content:"";position:absolute;width:340px;height:340px;right:-90px;top:-120px;border:1px solid #ffffff0b;transform:rotate(45deg);box-shadow:0 0 0 35px #ffffff03,0 0 0 70px #ffffff02}
-.hero-title{font:900 clamp(70px,10vw,140px)/.76 var(--display);letter-spacing:-2px;margin:22px 0 20px;position:relative;z-index:1}.hero-title .ghost{-webkit-text-stroke:1px #777;color:transparent}.hero-title .accent{color:#a83240}
-.hero-desc{max-width:440px;color:#898989;font-size:12px;line-height:1.9;position:relative;z-index:1}.hero-desc b{color:#ddd}
-.hero-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;position:relative;z-index:1}.explore{background:#eee;color:#111;border:0;padding:13px 20px;clip-path:polygon(0 0,100% 0,88% 100%,0 100%);font:800 10px var(--mono);letter-spacing:1px;cursor:pointer;transition:.2s}.explore:hover{background:#bd3b49;color:#fff;padding-right:29px}
-.hero-index{font:9px var(--mono);color:#666;text-align:right;line-height:1.9}.hero-index strong{display:block;font-size:24px;color:#eee;font-weight:400}
-.home-side{display:grid;grid-template-rows:1fr auto;gap:14px;min-height:0}
-.info-panel{border:1px solid #292929;background:linear-gradient(145deg,#121212,#0c0c0c);padding:24px;position:relative;overflow:hidden}.info-panel:before{content:"";position:absolute;top:0;left:24px;width:38px;height:2px;background:#a83240}
-.panel-label{font:9px var(--mono);letter-spacing:2px;color:#a83a46}.info-panel h2{font:800 34px/.92 var(--display);margin:23px 0 12px}.info-panel p{font-size:11px;line-height:1.9;color:#777;max-width:300px}
-.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{border:1px solid #292929;background:#101010;padding:16px 18px;min-width:0}.stat span{font:9px var(--mono);color:#777;letter-spacing:1px}.stat strong{display:block;font:700 34px var(--display);margin-top:7px}.stat small{font:9px var(--mono);color:#666}
-.view-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:18px;flex:none}.view-title{font:900 clamp(38px,6vw,68px)/.85 var(--display);margin:12px 0 0;letter-spacing:.5px}.view-sub{font:10px var(--mono);color:#777;letter-spacing:1px}
-.method-area{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px;flex:1;min-height:0}
-.method-main{display:flex;flex-direction:column;min-height:0}.search{height:42px;flex:none;width:100%;background:#0e0e0e;border:1px solid #2b2b2b;padding:0 14px;color:#eee;outline:none;font:10px var(--mono);margin-bottom:12px}.search:focus{border-color:#79313a}.search::placeholder{color:#555}
-.method-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start;overflow:auto;padding:1px 5px 4px 1px;scrollbar-width:thin;scrollbar-color:#373737 transparent}
-.method-card{position:relative;text-align:left;min-height:137px;padding:17px 18px;background:linear-gradient(135deg,#151515,#0d0d0d);border:1px solid #2b2b2b;clip-path:polygon(0 0,100% 0,100% 84%,88% 100%,0 100%);cursor:pointer;transition:.25s;overflow:hidden}
-.method-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:#444;transition:.25s}.method-card:hover{background:linear-gradient(130deg,#201517,#101010);border-color:#6d3039;transform:translateY(-2px)}.method-card:hover:before{background:#b43a49;box-shadow:0 0 12px #b43a49}
-.card-top{display:flex;justify-content:space-between;gap:8px;font:9px var(--mono);color:#777}.card-no{color:#b13a47}.card-tag{color:#666;border:1px solid #333;padding:3px 6px;font-size:8px}
-.card-title{font:800 29px/.9 var(--display);margin:22px 0 8px;text-transform:uppercase}.card-desc{font-size:10px;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:85%}.card-arrow{position:absolute;right:16px;bottom:13px;font:10px var(--mono);color:#666}
-.method-aside{border:1px solid #292929;background:#101010;padding:20px;display:flex;flex-direction:column;justify-content:space-between;min-height:0}.method-aside h3{font:800 30px/.9 var(--display);margin:17px 0 10px}.method-aside p{font-size:10px;line-height:1.9;color:#777}.aside-bottom{border-top:1px solid #292929;padding-top:13px;font:9px var(--mono);color:#777;display:flex;justify-content:space-between}.aside-bottom b{color:#ddd;font-weight:400}
-.profile-layout{display:grid;grid-template-columns:260px 1fr;gap:16px;flex:1;min-height:0}.profile-card,.profile-details{border:1px solid #292929;background:linear-gradient(145deg,#141414,#0c0c0c);padding:25px}.profile-symbol{width:72px;height:72px;display:grid;place-items:center;background:linear-gradient(145deg,#772a35,#211013);font:900 44px var(--display);clip-path:polygon(0 0,100% 0,100% 75%,75% 100%,0 100%);margin:24px 0}.profile-card h2{font:800 36px/.9 var(--display);margin:0 0 8px}.profile-card p{font:9px var(--mono);color:#888;letter-spacing:1px}.profile-details{display:flex;flex-direction:column;justify-content:space-between}.detail-line{display:flex;justify-content:space-between;gap:15px;padding:17px 0;border-bottom:1px solid #252525;font-size:11px}.detail-line span{color:#777}.detail-line b{font:10px var(--mono);font-weight:400;text-align:right}
-footer{height:42px;flex:none;border-top:1px solid #242424;display:flex;justify-content:space-between;align-items:center;font:8px var(--mono);letter-spacing:1.1px;color:#5f5f5f}footer b{color:#999;font-weight:400}
-.modal-backdrop{position:fixed;inset:0;z-index:10;background:#000c;backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:16px}.modal-backdrop.show{display:flex;animation:fade .2s}.modal{width:min(620px,100%);background:#101010;border:1px solid #3a3a3a;box-shadow:0 25px 100px #000}.modal-head{padding:17px 22px;border-bottom:1px solid #292929;display:flex;justify-content:space-between;align-items:center}.modal-kicker{font:9px var(--mono);letter-spacing:2px;color:#ad3947}.close{width:30px;height:30px;background:none;border:1px solid #383838;color:#aaa;cursor:pointer}.modal-body{padding:23px}.modal h2{font:800 40px/.9 var(--display);margin:0 0 17px}.method-text{white-space:pre-wrap;line-height:1.9;color:#bbb;font-size:12px;max-height:48vh;overflow:auto;border-left:2px solid #a83240;padding:3px 0 3px 15px}.modal-actions{display:flex;justify-content:flex-end;margin-top:20px}.primary{background:#a83240;color:white;border:0;padding:12px 17px;font:700 9px var(--mono);letter-spacing:1px;cursor:pointer}.primary:hover{background:#c44452}.field{margin:0 0 13px}.field label{display:block;font:9px var(--mono);color:#888;letter-spacing:1px;margin-bottom:7px}.field input,.field textarea{width:100%;background:#090909;border:1px solid #303030;color:#eee;padding:11px;outline:none;font-size:11px}.field textarea{min-height:125px;resize:vertical;line-height:1.7}.field input:focus,.field textarea:focus{border-color:#a83240}.note{font-size:9px;color:#777;line-height:1.7;margin:10px 0 16px}.modal-actions.between{justify-content:space-between}.ghost{background:none;border:1px solid #3a3a3a;color:#aaa;padding:11px 13px;font:9px var(--mono);cursor:pointer}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,15px);background:#171717;border:1px solid #444;color:#eee;padding:11px 16px;font:9px var(--mono);z-index:30;opacity:0;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}@keyframes fade{from{opacity:0}to{opacity:1}}
-@media(max-width:760px){.app{padding:0 17px}header{height:65px}.brand{font-size:21px}.brand-icon{width:32px;height:32px}.online{display:none}.nav{height:62px;gap:3px;overflow-x:auto}.nav-btn{min-width:86px;height:36px;padding:0 17px 0 12px;font-size:9px}.nav-meta{display:none}main{padding:19px 0 15px}.home-layout{grid-template-columns:1fr;grid-template-rows:1.3fr .7fr;gap:10px}.hero-card{padding:23px}.hero-title{font-size:clamp(68px,17vw,110px)}.hero-desc{font-size:10px;max-width:300px}.home-side{grid-template-columns:1fr 1fr;grid-template-rows:1fr;gap:8px}.info-panel{padding:15px}.info-panel h2{font-size:25px;margin:15px 0 7px}.info-panel p{font-size:9px}.stat-row{grid-template-columns:1fr;gap:8px}.stat{padding:10px 12px}.stat strong{font-size:25px;margin-top:2px}.stat span,.stat small{font-size:8px}.method-area{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:9px}.method-aside{padding:11px 14px;display:block}.method-aside h3{font-size:22px;margin:8px 0}.method-aside p{display:none}.aside-bottom{margin-top:8px;padding-top:8px}.method-list{grid-template-columns:1fr 1fr;gap:7px}.method-card{min-height:115px;padding:12px}.card-title{font-size:23px;margin:18px 0 6px}.card-desc{font-size:9px}.card-tag{font-size:7px}.view-title{font-size:49px}.view-sub{font-size:8px}.profile-layout{grid-template-columns:1fr 1fr;gap:8px}.profile-card,.profile-details{padding:15px}.profile-symbol{width:52px;height:52px;font-size:32px;margin:18px 0}.profile-card h2{font-size:27px}.detail-line{font-size:9px;padding:12px 0}.detail-line b{font-size:8px}footer{height:35px;font-size:7px}}
-@media(max-height:650px) and (min-width:761px){header{height:65px}.nav{height:58px}main{padding:15px 0}.hero-title{font-size:clamp(65px,8vw,105px)}.hero-card{padding:25px}.info-panel{padding:17px}.info-panel h2{margin:14px 0 7px}.method-card{min-height:115px}.card-title{margin:14px 0 6px}}
-
-/* MONOCHROME FROSTED GLASS OVERRIDE */
-:root{--bg:#070707;--panel:rgba(255,255,255,.035);--panel2:rgba(255,255,255,.065);--line:rgba(255,255,255,.13);--muted:#858585;--text:#f4f4f4;--red:#d8d8d8;--red2:#777}
-body{background:radial-gradient(ellipse at 78% 4%,#34343422 0,transparent 34%),radial-gradient(ellipse at 12% 90%,#ffffff0a 0,transparent 35%),#070707}
-header{border-color:#ffffff18}
-.brand-icon{background:linear-gradient(145deg,#eeeeee,#555);color:#111}
-.online i{background:#bdbdbd;box-shadow:0 0 9px #aaa}
-.nav{border-color:#ffffff18}
-.nav-btn{background:rgba(255,255,255,.035);border-color:#ffffff20;color:#929292;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.nav-btn:after{background:#ffffff35}
-.nav-btn:hover{color:#fff;background:rgba(255,255,255,.09)}
-.nav-btn.active{color:#fff;background:linear-gradient(120deg,rgba(255,255,255,.19),rgba(255,255,255,.055));border-color:#ffffff55;box-shadow:inset 0 1px 0 #ffffff20,0 8px 25px #0008;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
-.nav-btn.active:before{background:#f2f2f2}
-.kicker,.panel-label,.modal-kicker{color:#bcbcbc}
-.kicker:before{background:#bcbcbc}
-.hero-card,.info-panel,.stat,.method-aside,.profile-card,.profile-details{background:linear-gradient(135deg,rgba(255,255,255,.085),rgba(255,255,255,.025) 58%,rgba(255,255,255,.045));border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 18px 45px #0005}
-.hero-card:before{border-color:#ffffff17;box-shadow:0 0 0 35px #ffffff06,0 0 0 70px #ffffff03}
-.hero-title .accent{color:#e5e5e5;text-shadow:4px 4px 0 #555}
-.explore{background:linear-gradient(135deg,#f4f4f4,#a9a9a9);color:#111}
-.explore:hover{background:#fff;color:#000}
-.info-panel:before{background:#d5d5d5}
-.method-card{background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.025));border-color:#ffffff1c;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 #ffffff0c}
-.method-card:before{background:#777}
-.method-card:hover{background:linear-gradient(130deg,rgba(255,255,255,.15),rgba(255,255,255,.045));border-color:#ffffff70}
-.method-card:hover:before{background:#eee;box-shadow:0 0 12px #fff8}
-.card-no{color:#d0d0d0}
-.card-tag{border-color:#ffffff30}
-.search{background:rgba(255,255,255,.045);border-color:#ffffff25;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}
-.search:focus{border-color:#aaa}
-.profile-symbol{background:linear-gradient(145deg,#d9d9d9,#454545);color:#111}
-footer{border-color:#ffffff18}
-.modal-backdrop{background:#000b;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.modal{background:linear-gradient(145deg,rgba(38,38,38,.94),rgba(12,12,12,.96));border-color:#ffffff30;backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px)}
-.method-text{border-left-color:#aaa}
-.primary{background:linear-gradient(135deg,#eee,#aaa);color:#111}
-.primary:hover{background:#fff}
-.field input:focus,.field textarea:focus{border-color:#aaa}
-.ghost,.close{border-color:#ffffff35}
-.toast{background:rgba(35,35,35,.9);border-color:#ffffff35;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-@media(max-width:760px){.nav-btn.active{background:linear-gradient(120deg,rgba(255,255,255,.2),rgba(255,255,255,.06))}}
-
-
-/* SINGLE SIDEBAR MENU PANEL */
-.workspace{display:flex;flex:1;min-height:0;gap:20px;padding:20px 0 16px}
-.nav{width:205px;flex:none;height:auto;align-self:stretch;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:9px;padding:15px 12px;border:1px solid rgba(255,255,255,.15);border-radius:5px;background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025));backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:inset 0 1px 0 #ffffff14,0 18px 45px #0006}
-.nav-heading{display:flex;align-items:center;gap:10px;padding:5px 5px 17px;margin-bottom:5px;border-bottom:1px solid #ffffff1c}
-.nav-heading-mark{width:34px;height:34px;display:grid;place-items:center;background:linear-gradient(145deg,#eee,#777);color:#111;font:900 20px var(--display);clip-path:polygon(0 0,100% 0,100% 75%,75% 100%,0 100%)}
-.nav-heading b{display:block;font:700 10px var(--mono);letter-spacing:1.3px;color:#eee}
-.nav-heading small{display:block;font:8px var(--mono);letter-spacing:1px;color:#777;margin-top:4px}
-.nav-btn{width:100%;height:47px;min-height:47px;min-width:0;display:flex;align-items:center;gap:12px;padding:0 17px 0 13px;clip-path:polygon(0 0,100% 0,91% 100%,0 100%);border:1px solid #ffffff20;background:rgba(0,0,0,.22);text-align:left;font:700 10px var(--mono);letter-spacing:1.4px}
-.nav-btn:after{right:24px}
-.nav-btn i{margin-left:auto;margin-right:8px;font:normal 12px var(--mono);color:#777;opacity:0;transition:.2s}
-.nav-btn:hover i,.nav-btn.active i{opacity:1;color:#eee}
-.nav-num{font:9px var(--mono);color:#777;letter-spacing:0}
-.nav-btn.active:before{width:2px;background:#eee}
-.nav-meta{margin: auto 0 0;padding:15px 5px 3px;border-top:1px solid #ffffff18;font:8px var(--mono);line-height:1.7;color:#686868;letter-spacing:1px}
-main{flex:1;min-width:0;min-height:0;padding:7px 0}
-footer{height:42px}
+:root{color-scheme:dark;--bg:#080808;--panel:#111;--panel2:#171717;--line:#292929;--text:#f2f2f2;--muted:#858585;--glass:rgba(255,255,255,.045);--mono:'DM Mono',monospace;--font:'Manrope',sans-serif}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body{background:radial-gradient(ellipse at 75% 0%,#25252535,transparent 38%),#080808;color:var(--text);font-family:var(--font)}
+button,input,textarea{font:inherit}
+button{color:inherit}
+.app{height:100dvh;width:min(1440px,100%);margin:auto;padding:0 34px;display:flex;flex-direction:column}
+header{height:76px;flex:none;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:800;letter-spacing:2px}
+.brand-mark{width:34px;height:34px;border:1px solid #ffffff35;background:linear-gradient(145deg,#dedede,#666);color:#111;display:grid;place-items:center;font-weight:800}
+.brand span:last-child{color:#888}
+.status{font:9px var(--mono);letter-spacing:1.3px;color:#888}.status:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#ddd;margin-right:9px}
+.layout{flex:1;min-height:0;display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;padding:20px 0}
+.sidebar{min-height:0;padding:14px;border:1px solid #ffffff1b;border-radius:12px;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025));backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:inset 0 1px 0 #ffffff12,0 15px 40px #0007;display:flex;flex-direction:column}
+.side-title{padding:9px 9px 17px;border-bottom:1px solid #ffffff18;margin-bottom:12px}
+.side-title strong{font-size:11px;letter-spacing:1.5px}.side-title small{display:block;color:#777;font:8px var(--mono);letter-spacing:1px;margin-top:6px}
+.menu{display:flex;flex-direction:column;gap:6px}
+.menu button{height:45px;width:100%;border:1px solid transparent;border-radius:8px;background:transparent;color:#999;text-align:left;padding:0 13px;display:flex;align-items:center;gap:12px;font-size:11px;font-weight:700;cursor:pointer;transition:.2s}
+.menu button:hover{background:#ffffff0a;color:#fff}
+.menu button.active{background:linear-gradient(110deg,#ffffff20,#ffffff08);border-color:#ffffff20;color:#fff;box-shadow:inset 0 1px 0 #ffffff12}
+.menu-icon{width:18px;text-align:center;color:#aaa;font-size:14px}
+.side-foot{margin-top:auto;padding:13px 8px 3px;border-top:1px solid #ffffff18;color:#666;font:8px/1.8 var(--mono);letter-spacing:1px}
+main{min-width:0;min-height:0;position:relative}
+.view{display:none;height:100%;min-height:0;animation:appear .25s ease}
+.view.active{display:flex;flex-direction:column}
+@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin:3px 0 20px}
+.eyebrow{font:9px var(--mono);letter-spacing:1.7px;color:#888}
+h1{font-size:clamp(32px,5vw,54px);letter-spacing:-2px;line-height:1;margin:10px 0 0;font-weight:800}
+.subtle{font:9px var(--mono);color:#777;letter-spacing:1px}
+.home-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(220px,.6fr);gap:14px;flex:1;min-height:0}
+.hero,.panel,.stat,.method-card,.profile-card,.details{border:1px solid #ffffff19;border-radius:12px;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.02));box-shadow:inset 0 1px 0 #ffffff0b}
+.hero{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.hero:after{content:"WT";position:absolute;right:-10px;bottom:-75px;font-size:clamp(180px,25vw,330px);font-weight:800;letter-spacing:-25px;color:#ffffff07;pointer-events:none}
+.hero h2{font-size:clamp(48px,8vw,100px);letter-spacing:-5px;line-height:.88;margin:22px 0;position:relative;z-index:1}
+.hero h2 span{color:#888}
+.hero p{max-width:440px;color:#999;font-size:12px;line-height:1.9;position:relative;z-index:1}
+.action{height:40px;padding:0 17px;border:1px solid #eee;background:#eee;color:#111;border-radius:7px;font-size:9px;font-weight:800;letter-spacing:1px;cursor:pointer}
+.action:hover{background:#fff}
+.hero-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;position:relative;z-index:1}
+.hero-note{text-align:right;color:#777;font:9px/1.8 var(--mono)}
+.side-panels{display:grid;grid-template-rows:1fr auto;gap:12px;min-height:0}
+.panel{padding:22px;display:flex;flex-direction:column;justify-content:center}
+.panel h3{font-size:27px;line-height:1.05;margin:14px 0 8px;letter-spacing:-1px}
+.panel p{font-size:10px;line-height:1.8;color:#888;margin:0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{padding:15px}.stat small{font:8px var(--mono);color:#888;letter-spacing:1px}.stat strong{display:block;font-size:26px;margin-top:6px}
+.methods-wrap{display:flex;flex-direction:column;flex:1;min-height:0}
+.search{height:42px;flex:none;width:100%;padding:0 13px;margin-bottom:13px;border:1px solid #ffffff20;border-radius:8px;background:#ffffff08;color:#fff;outline:none;font:10px var(--mono)}
+.search:focus{border-color:#aaa}.search::placeholder{color:#666}
+.method-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;align-content:start}
+.method-card{min-width:0;min-height:130px;padding:16px;text-align:left;cursor:pointer;transition:.2s}
+.method-card:hover{background:#ffffff12;border-color:#ffffff45;transform:translateY(-2px)}
+.card-meta{font:8px var(--mono);color:#888;letter-spacing:1px}
+.card-title{font-size:19px;font-weight:800;margin:18px 0 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card-desc{font-size:9px;color:#888;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{color:#777;font:10px var(--mono);padding:25px}
+.profile-grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:13px;flex:1;min-height:0}
+.profile-card,.details{padding:24px}
+.avatar{width:64px;height:64px;border-radius:14px;background:linear-gradient(145deg,#eee,#666);color:#111;display:grid;place-items:center;font-size:30px;font-weight:800;margin:24px 0}
+.profile-card h2{font-size:25px;line-height:1;margin:0 0 7px}.profile-card p,.note{font-size:9px;line-height:1.8;color:#888}
+.details{display:flex;flex-direction:column;justify-content:space-between}
+.detail{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid #ffffff16;font-size:10px}
+.detail span{color:#888}.detail b{font:9px var(--mono);font-weight:400;text-align:right}
+footer{height:38px;flex:none;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;color:#666;font:8px var(--mono);letter-spacing:1px}
+footer b{color:#aaa;font-weight:400}
+.modal-bg{position:fixed;inset:0;z-index:5;display:none;align-items:center;justify-content:center;padding:16px;background:#000b;backdrop-filter:blur(14px)}
+.modal-bg.show{display:flex}
+.modal{width:min(580px,100%);max-height:85dvh;overflow:auto;border:1px solid #ffffff2b;border-radius:13px;background:#151515;box-shadow:0 25px 90px #000}
+.modal-head{padding:16px 20px;border-bottom:1px solid #ffffff18;display:flex;justify-content:space-between;align-items:center;font:9px var(--mono);color:#aaa;letter-spacing:1px}
+.close{width:30px;height:30px;border:1px solid #ffffff25;border-radius:7px;background:transparent;color:#ddd;cursor:pointer}
+.modal-body{padding:22px}.modal-body h2{font-size:29px;margin:0 0 16px}
+.method-text{white-space:pre-wrap;color:#bbb;font-size:11px;line-height:1.9;max-height:45dvh;overflow:auto}
+.field{margin-bottom:13px}.field label{display:block;font:9px var(--mono);color:#999;margin-bottom:7px}
+.field input,.field textarea{width:100%;border:1px solid #ffffff24;border-radius:7px;background:#090909;color:#fff;padding:11px;outline:none;font-size:11px}
+.field textarea{height:125px;resize:none}.field input:focus,.field textarea:focus{border-color:#aaa}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}
+.secondary{height:38px;padding:0 13px;border:1px solid #ffffff25;border-radius:7px;background:transparent;color:#aaa;font:9px var(--mono);cursor:pointer}
+.toast{position:fixed;z-index:8;bottom:18px;left:50%;transform:translate(-50%,10px);opacity:0;pointer-events:none;background:#222;border:1px solid #ffffff30;border-radius:8px;padding:11px 15px;color:#eee;font:9px var(--mono);transition:.2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:760px){
-.workspace{flex-direction:column;gap:12px;padding:12px 0 10px}
-.nav{width:100%;height:auto;align-self:auto;flex-direction:row;align-items:center;gap:5px;padding:9px;border-radius:4px;overflow:visible}
-.nav-heading{display:none}
-.nav-btn{flex:1;width:auto;min-width:0;height:39px;min-height:39px;gap:6px;padding:0 8px;font-size:8px;letter-spacing:.7px}
-.nav-btn:after{right:9px}
-.nav-btn i{display:none}
-.nav-num{font-size:8px}
-.nav-meta{display:none}
-main{padding:0;flex:1}
+.app{padding:0 14px}
+header{height:60px}.brand{font-size:14px}.brand-mark{width:30px;height:30px}.status{font-size:7px}
+.layout{display:flex;flex-direction:column;gap:11px;padding:11px 0;min-height:0}
+.sidebar{flex:none;padding:8px;border-radius:10px}
+.side-title,.side-foot{display:none}
+.menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.menu button{height:42px;justify-content:center;gap:5px;padding:0 3px;font-size:8px;white-space:nowrap}
+.menu-icon{width:auto;font-size:12px}
+main{flex:1;min-height:0}
+.heading{margin:2px 0 13px}.heading h1{font-size:35px}.subtle{font-size:7px}
+.home-grid{grid-template-columns:1fr;grid-template-rows:minmax(0,1.25fr) minmax(0,.75fr);gap:9px}
+.hero{padding:20px}.hero h2{font-size:clamp(47px,14vw,75px);letter-spacing:-3px;margin:15px 0}.hero p{font-size:9px;max-width:270px}
+.side-panels{grid-template-columns:1fr 1fr;grid-template-rows:1fr;gap:8px}.panel{padding:13px}.panel h3{font-size:19px;margin:9px 0}.panel p{font-size:8px}
+.stats{grid-template-columns:1fr;gap:7px}.stat{padding:9px}.stat strong{font-size:20px;margin-top:2px}.stat small{font-size:7px}
+.method-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.method-card{min-height:105px;padding:12px}.card-title{font-size:15px;margin:14px 0 5px}
+.profile-grid{grid-template-columns:1fr 1fr;gap:8px}.profile-card,.details{padding:14px}.avatar{width:47px;height:47px;font-size:23px;margin:16px 0}.profile-card h2{font-size:19px}.detail{font-size:8px;padding:11px 0}.detail b{font-size:7px}
+footer{height:30px;font-size:6px}
 }
-
+@media(max-height:620px) and (min-width:761px){header{height:58px}.layout{padding:10px 0}.hero{padding:22px}.hero h2{font-size:65px}.method-card{min-height:105px}}
 </style>
 </head>
 <body>
 <div class="app">
-<header><a class="brand" href="#" aria-label="Wangsaff Trash home"><span class="brand-icon">W</span><span class="brand-name">WANGSAFF <span>TRASH</span></span></a><div class="header-right"><div class="online"><i></i>ARCHIVE SYSTEM ONLINE</div></div></header>
-<div class="workspace">
-<nav class="nav" aria-label="Main navigation">
-<div class="nav-heading"><span class="nav-heading-mark">WT</span><div><b>WORKSPACE</b><small>MAIN MENU / 04</small></div></div>
-<button class="nav-btn active" data-view="home"><span class="nav-num">01</span><span>HOME</span><i>↗</i></button><button class="nav-btn" data-view="methods"><span class="nav-num">02</span><span>METHODS</span><i>↗</i></button><button class="nav-btn" data-view="developer"><span class="nav-num">03</span><span>DEVELOPER</span><i>↗</i></button><button class="nav-btn" data-view="profile"><span class="nav-num">04</span><span>PROFILE</span><i>↗</i></button><span class="nav-meta">WT — CLASSIFIED ARCHIVE</span>
+<header><div class="brand"><span class="brand-mark">W</span><span>WANGSAFF <span>TRASH</span></span></div><div class="status">SYSTEM ONLINE</div></header>
+<div class="layout">
+<aside class="sidebar">
+<div class="side-title"><strong>MENU</strong><small>WANGSAFF TRASH WORKSPACE</small></div>
+<nav class="menu" aria-label="Menu halaman">
+<button class="active" data-view="home"><span class="menu-icon">⌂</span>Home</button>
+<button data-view="methods"><span class="menu-icon">▤</span>Methods</button>
+<button data-view="developer"><span class="menu-icon">⌘</span>Developer</button>
+<button data-view="profile"><span class="menu-icon">◉</span>Profile</button>
 </nav>
+<div class="side-foot">PRIVATE TEXT ARCHIVE<br>BUILT FOR THE ARCHIVE</div>
+</aside>
 <main>
 <section class="view active" id="home">
-<div class="home-layout">
-<div class="hero-card"><div><div class="kicker">RESTRICTED DIGITAL ARCHIVE / WT-001</div><h1 class="hero-title">WANGSAFF<br><span class="ghost">TR</span><span class="accent">ASH.</span></h1><div class="hero-desc">A private collection of <b>methods &amp; text archives.</b><br>Choose an entry, explore its record, and keep the archive organized.</div></div><div class="hero-bottom"><button class="explore" data-go="methods">EXPLORE DATABASE ↗</button><div class="hero-index">ARCHIVE INDEX<strong>01 / <span id="heroCount">03</span></strong>EST. MMXXVI</div></div></div>
-<div class="home-side"><div class="info-panel"><div class="panel-label">[ SYSTEM NOTE ]</div><h2>QUIET.<br>PRECISE.<br>CLASSIFIED.</h2><p>A minimal archive interface for collecting and viewing text-based entries. Select a menu above to switch workspace.</p></div><div class="stat-row"><div class="stat"><span>TOTAL METHODS</span><strong id="homeCount">03</strong><small>ARCHIVED ENTRIES</small></div><div class="stat"><span>SYSTEM STATUS</span><strong>ON</strong><small>LOCAL PREVIEW</small></div></div></div>
+<div class="home-grid">
+<div class="hero"><div><div class="eyebrow">PRIVATE DIGITAL ARCHIVE</div><h2>WANGSAFF<br><span>TRASH.</span></h2><p>Tempat menyimpan dan melihat kumpulan methods berbasis teks. Pilih halaman melalui menu untuk mulai menjelajahi arsip.</p></div><div class="hero-bottom"><button class="action" data-go="methods">BUKA METHODS</button><div class="hero-note">ARCHIVE<br>EST. 2026</div></div></div>
+<div class="side-panels"><div class="panel"><div class="eyebrow">SYSTEM NOTE</div><h3>KEEP IT<br>PRIVATE.</h3><p>Arsip sederhana dengan tampilan gelap dan ruang kerja yang rapi.</p></div><div class="stats"><div class="stat"><small>TOTAL METHODS</small><strong id="homeCount">03</strong></div><div class="stat"><small>STATUS</small><strong>ONLINE</strong></div></div></div>
 </div>
 </section>
 <section class="view" id="methods">
-<div class="view-head"><div><div class="kicker">DATABASE / INDEX 02</div><h1 class="view-title">METHODS.</h1></div><div class="view-sub" id="entryCount">03 ENTRIES AVAILABLE</div></div>
-<div class="method-area"><div class="method-main"><input id="searchInput" class="search" type="search" placeholder="⌕  SEARCH METHOD / KEYWORD..."><div class="method-list" id="methodList"></div></div><aside class="method-aside"><div><div class="panel-label">[ ARCHIVE NOTE ]</div><h3>NO TRACE.<br>JUST TEXT.</h3><p>Every entry is stored as a text-based record. Select a method card to inspect its contents in the archive viewer.</p></div><div class="aside-bottom"><span>ACCESS LEVEL</span><b>PUBLIC VIEW</b></div></aside></div>
+<div class="heading"><div><div class="eyebrow">DATABASE</div><h1>Methods</h1></div><div class="subtle" id="entryCount">03 METHODS</div></div>
+<div class="methods-wrap"><input class="search" id="searchInput" placeholder="Cari method..." type="search"><div class="method-list" id="methodList"></div></div>
 </section>
 <section class="view" id="developer">
-<div class="view-head"><div><div class="kicker">CONTROL ROOM / INDEX 03</div><h1 class="view-title">DEVELOPER.</h1></div><div class="view-sub">PREVIEW CONSOLE</div></div>
-<div class="profile-layout"><div class="profile-card"><div class="panel-label">[ CREATOR ACCESS ]</div><div class="profile-symbol">W</div><h2>DEVELOPER<br>CONSOLE.</h2><p>LOCAL PREVIEW MODE</p><button class="primary" id="openDev" style="margin-top:17px">＋ ADD NEW METHOD</button></div><div class="profile-details"><div><div class="panel-label">[ AVAILABLE ACTIONS ]</div><div class="detail-line"><span>Create archive entry</span><b>AVAILABLE</b></div><div class="detail-line"><span>Edit persistent database</span><b>NOT CONNECTED</b></div><div class="detail-line"><span>Authentication</span><b>COMING NEXT</b></div></div><p class="note">This console is currently a visual/local preview. Changes are saved in this browser only. Secure developer login and GitHub JSON storage will be connected separately.</p></div></div>
+<div class="heading"><div><div class="eyebrow">CONTROL PANEL</div><h1>Developer</h1></div><div class="subtle">LOCAL PREVIEW</div></div>
+<div class="profile-grid"><div class="profile-card"><div class="eyebrow">DEVELOPER ACCESS</div><div class="avatar">W</div><h2>Developer Console</h2><p>Kelola method yang tampil di halaman arsip.</p><button class="action" id="openDev">＋ Tambah Method</button></div><div class="details"><div><div class="eyebrow">STATUS FITUR</div><div class="detail"><span>Tambah method</span><b>AVAILABLE</b></div><div class="detail"><span>GitHub database</span><b>NOT CONNECTED</b></div><div class="detail"><span>Secure login</span><b>NOT CONNECTED</b></div></div><p class="note">Saat ini penambahan method masih tersimpan di browser ini. Database GitHub dan autentikasi belum dihubungkan.</p></div></div>
 </section>
 <section class="view" id="profile">
-<div class="view-head"><div><div class="kicker">ACCOUNT / INDEX 04</div><h1 class="view-title">PROFILE.</h1></div><div class="view-sub">SESSION OVERVIEW</div></div>
-<div class="profile-layout"><div class="profile-card"><div class="panel-label">[ CURRENT SESSION ]</div><div class="profile-symbol">?</div><h2>GUEST<br>VISITOR.</h2><p>PUBLIC ACCESS / WT-001</p></div><div class="profile-details"><div><div class="panel-label">[ ACCOUNT DETAILS ]</div><div class="detail-line"><span>Account type</span><b>GUEST</b></div><div class="detail-line"><span>Permission</span><b>READ ARCHIVE</b></div><div class="detail-line"><span>Session</span><b>LOCAL PREVIEW</b></div><div class="detail-line"><span>Authentication</span><b>NOT CONNECTED</b></div></div><p class="note">Your account panel will become active after the secure login system is connected to the Wangsaff Trash API.</p></div></div>
+<div class="heading"><div><div class="eyebrow">ACCOUNT</div><h1>Profile</h1></div><div class="subtle">GUEST SESSION</div></div>
+<div class="profile-grid"><div class="profile-card"><div class="eyebrow">CURRENT SESSION</div><div class="avatar">?</div><h2>Guest Visitor</h2><p>PUBLIC ACCESS</p></div><div class="details"><div><div class="eyebrow">ACCOUNT DETAILS</div><div class="detail"><span>Account type</span><b>GUEST</b></div><div class="detail"><span>Permission</span><b>READ ARCHIVE</b></div><div class="detail"><span>Session</span><b>LOCAL PREVIEW</b></div></div><p class="note">Panel akun akan aktif setelah sistem login dihubungkan.</p></div></div>
 </section>
 </main>
 </div>
-<footer><span>WANGSAFF TRASH <b>© 2026</b></span><span>BUILT FOR THE ARCHIVE <b>// WT-001</b></span></footer>
+<footer><span>WANGSAFF TRASH <b>© 2026</b></span><span>MONOCHROME INTERFACE</span></footer>
 </div>
-<div class="modal-backdrop" id="viewer"><div class="modal"><div class="modal-head"><div class="modal-kicker">ARCHIVE ENTRY / <span id="viewNo">001</span></div><button class="close" data-close="viewer">×</button></div><div class="modal-body"><h2 id="viewTitle">METHOD 01</h2><div class="method-text" id="viewText"></div><div class="modal-actions"><button class="primary" id="copyText">COPY CONTENT ↗</button></div></div></div></div>
-<div class="modal-backdrop" id="devModal"><div class="modal"><div class="modal-head"><div class="modal-kicker">DEVELOPER CONSOLE / PREVIEW</div><button class="close" data-close="devModal">×</button></div><div class="modal-body"><h2>ADD NEW<br>METHOD.</h2><div class="field"><label>METHOD TITLE</label><input id="newTitle" maxlength="48" placeholder="Example: Method 04"></div><div class="field"><label>SHORT DESCRIPTION</label><input id="newDesc" maxlength="90" placeholder="Short description for the method card"></div><div class="field"><label>METHOD CONTENT / TEXT</label><textarea id="newContent" placeholder="Write the text that will appear when this method is selected..."></textarea></div><p class="note">Preview mode only: entries are saved in this browser using local storage. GitHub JSON database and secure developer authentication are not connected yet.</p><div class="modal-actions between"><button class="ghost" id="resetDemo">RESET DEMO DATA</button><button class="primary" id="saveMethod">SAVE METHOD ↗</button></div></div></div></div>
+<div class="modal-bg" id="viewer"><div class="modal"><div class="modal-head"><span>METHOD DETAILS</span><button class="close" data-close="viewer">×</button></div><div class="modal-body"><h2 id="viewTitle"></h2><div class="method-text" id="viewText"></div><div class="modal-actions"><button class="action" id="copyText">COPY TEXT</button></div></div></div></div>
+<div class="modal-bg" id="devModal"><div class="modal"><div class="modal-head"><span>DEVELOPER CONSOLE</span><button class="close" data-close="devModal">×</button></div><div class="modal-body"><h2>Tambah Method</h2><div class="field"><label>JUDUL METHOD</label><input id="newTitle" maxlength="48" placeholder="Nama method"></div><div class="field"><label>DESKRIPSI</label><input id="newDesc" maxlength="90" placeholder="Deskripsi singkat"></div><div class="field"><label>ISI METHOD</label><textarea id="newContent" placeholder="Tulis isi method..."></textarea></div><p class="note">Data masih disimpan secara lokal di browser.</p><div class="modal-actions"><button class="secondary" id="resetDemo">Reset demo</button><button class="action" id="saveMethod">Simpan method</button></div></div></div></div>
 <div class="toast" id="toast"></div>
 <script>
-const seed=[{id:1,title:"METHOD 01",desc:"The first archived entry.",content:"This is a sample archive entry.\n\nDeveloper-added text will appear here when a method is selected.\n\nReplace this sample content from the developer console."},{id:2,title:"METHOD 02",desc:"A second entry in the archive.",content:"ARCHIVE ENTRY 002\n\nThis is placeholder content for the visual prototype. The real method text will be loaded from the GitHub JSON database in the next development stage."},{id:3,title:"METHOD 03",desc:"The archive continues.",content:"ARCHIVE ENTRY 003\n\nThis area displays the full text attached to the selected method. Long text is supported and can be copied from the viewer."}];
-const STORE="wangsaff-trash-preview-v1";let methods=[],activeText="";const $=id=>document.getElementById(id);
-function load(){try{const saved=JSON.parse(localStorage.getItem(STORE));methods=Array.isArray(saved)?saved:seed.map(x=>({...x}))}catch{methods=seed.map(x=>({...x}))}}
-function persist(){localStorage.setItem(STORE,JSON.stringify(methods))}
+const seed=[
+{id:1,title:"METHOD 01",desc:"The first archived entry.",content:"This is a sample archive entry.\n\nDeveloper-added text will appear here when a method is selected.\n\nReplace this sample content from the developer console."},
+{id:2,title:"METHOD 02",desc:"A second entry in the archive.",content:"ARCHIVE ENTRY 002\n\nThis is placeholder content for the visual prototype."},
+{id:3,title:"METHOD 03",desc:"The archive continues.",content:"ARCHIVE ENTRY 003\n\nThis area displays the full text attached to the selected method."}
+];
+const STORE="wangsaff-trash-preview-v1";let methods=[],activeText="";
+const $=id=>document.getElementById(id);
+function load(){try{const data=JSON.parse(localStorage.getItem(STORE));methods=Array.isArray(data)?data:seed.map(x=>({...x}))}catch{methods=seed.map(x=>({...x}))}}
+function save(){localStorage.setItem(STORE,JSON.stringify(methods))}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function render(){const q=$("searchInput").value.trim().toLowerCase();const list=methods.filter(m=>(m.title+" "+m.desc+" "+m.content).toLowerCase().includes(q));$("methodList").innerHTML=list.length?list.map(m=>'<button class="method-card" data-id="'+m.id+'"><div class="card-top"><span class="card-no">ENTRY / '+String(m.id).padStart(3,"0")+'</span><span class="card-tag">TEXT FILE</span></div><div class="card-title">'+esc(m.title)+'</div><div class="card-desc">'+esc(m.desc||"No description provided.")+'</div><div class="card-arrow">OPEN ↗</div></button>').join(""):'<div class="empty">NO MATCHING ENTRY FOUND // 404</div>';$("entryCount").textContent=String(methods.length).padStart(2,"0")+" ENTRIES AVAILABLE";$("heroCount").textContent=String(methods.length).padStart(2,"0");$("homeCount").textContent=String(methods.length).padStart(2,"0")}
-function go(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.view===name));if(name==="methods")render()}
-function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2200)}
-function show(id){const m=methods.find(x=>x.id===Number(id));if(!m)return;$("viewNo").textContent=String(m.id).padStart(3,"0");$("viewTitle").textContent=m.title;$("viewText").textContent=m.content;activeText=m.content;$("viewer").classList.add("show")}
-document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>go(b.dataset.view)));
+function render(){const q=$("searchInput").value.trim().toLowerCase();const found=methods.filter(m=>(m.title+" "+m.desc+" "+m.content).toLowerCase().includes(q));$("methodList").innerHTML=found.length?found.map(m=>'<button class="method-card" data-id="'+m.id+'"><div class="card-meta">METHOD</div><div class="card-title">'+esc(m.title)+'</div><div class="card-desc">'+esc(m.desc||"No description")+'</div></button>').join(""):'<div class="empty">Tidak ada method yang cocok.</div>';$("entryCount").textContent=methods.length+" METHODS";$("homeCount").textContent=String(methods.length).padStart(2,"0")}
+function go(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));document.querySelectorAll(".menu button").forEach(b=>b.classList.toggle("active",b.dataset.view===name));if(name==="methods")render()}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2000)}
+function showMethod(id){const m=methods.find(x=>x.id===Number(id));if(!m)return;$("viewTitle").textContent=m.title;$("viewText").textContent=m.content;activeText=m.content;$("viewer").classList.add("show")}
+document.querySelectorAll(".menu button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.view)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
-$("methodList").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)show(b.dataset.id)});
+$("methodList").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)showMethod(b.dataset.id)});
 $("searchInput").addEventListener("input",render);
 $("openDev").addEventListener("click",()=>$("devModal").classList.add("show"));
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>$ (b.dataset.close).classList.remove("show")));
-document.querySelectorAll(".modal-backdrop").forEach(b=>b.addEventListener("click",e=>{if(e.target===b)b.classList.remove("show")}));
-document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal-backdrop").forEach(m=>m.classList.remove("show"))});
-$("copyText").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(activeText);toast("CONTENT COPIED TO CLIPBOARD")}catch{toast("COPY NOT AVAILABLE IN THIS BROWSER")}});
-$("saveMethod").addEventListener("click",()=>{const title=$("newTitle").value.trim(),desc=$("newDesc").value.trim(),content=$("newContent").value.trim();if(!title||!content){toast("TITLE AND CONTENT ARE REQUIRED");return}const id=methods.reduce((n,m)=>Math.max(n,Number(m.id)||0),0)+1;methods.push({id,title,desc,content});persist();render();$("newTitle").value=$("newDesc").value=$("newContent").value="";$("devModal").classList.remove("show");go("methods");toast("METHOD ADDED TO LOCAL PREVIEW")});
-$("resetDemo").addEventListener("click",()=>{if(!confirm("Reset all preview methods to the original sample data?"))return;methods=seed.map(x=>({...x}));persist();render();toast("DEMO DATA RESET")});
+document.querySelectorAll(".modal-bg").forEach(bg=>bg.addEventListener("click",e=>{if(e.target===bg)bg.classList.remove("show")}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal-bg").forEach(m=>m.classList.remove("show"))});
+$("copyText").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(activeText);toast("Text berhasil disalin")}catch{toast("Clipboard tidak tersedia")}});
+$("saveMethod").addEventListener("click",()=>{const title=$("newTitle").value.trim(),desc=$("newDesc").value.trim(),content=$("newContent").value.trim();if(!title||!content){toast("Judul dan isi wajib diisi");return}const id=methods.reduce((n,m)=>Math.max(n,Number(m.id)||0),0)+1;methods.push({id,title,desc,content});save();render();$("newTitle").value=$("newDesc").value=$("newContent").value="";$("devModal").classList.remove("show");go("methods");toast("Method ditambahkan")});
+$("resetDemo").addEventListener("click",()=>{if(!confirm("Kembalikan data demo ke awal?"))return;methods=seed.map(x=>({...x}));save();render();toast("Data demo direset")});
 load();render();
 </script>
-</body></html>
+</body>
+</html>
