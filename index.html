@@ -279,6 +279,84 @@ main{height:100%;min-height:0;overflow:hidden}
 .hero h2{font-size:43px}
 }
 
+
+/* COMPACT TYPE & SPACING REFINEMENT */
+:root{--font:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;--mono:'DM Mono',monospace}
+body{font-family:var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.brand{font-size:12px;letter-spacing:1.5px}
+.status,.eyebrow,.subtle,.card-meta,.side-foot,.detail b,.search,.modal-head,.field label,.secondary{font-family:var(--mono)}
+.status{font-size:8px;letter-spacing:1px}
+.menu button{font-size:9px;letter-spacing:.045em;font-weight:500}
+h1{font-size:clamp(27px,3.5vw,39px);letter-spacing:-1.45px;font-weight:700}
+.hero{padding:26px 30px}
+.hero h2{font-size:clamp(42px,5.4vw,66px);letter-spacing:-3px;line-height:.91;margin:16px 0}
+.hero p{font-size:10px;line-height:1.75;max-width:390px}
+.hero:after{font-size:220px;right:-4px;bottom:-58px}
+.home-grid{grid-template-columns:minmax(0,1.25fr) minmax(190px,.75fr);gap:12px}
+.panel{padding:17px}
+.panel h3{font-size:22px;line-height:1.08;letter-spacing:-.8px;margin:10px 0 7px}
+.panel p{font-size:9px;line-height:1.65}
+.stats{gap:8px}
+.stat{padding:11px 12px}
+.stat strong{font-size:20px;margin-top:4px}
+.stat small{font-size:7px;letter-spacing:.8px}
+.heading{margin-bottom:14px;padding-bottom:12px}
+.eyebrow{font-size:8px;letter-spacing:1.35px}
+.subtle{font-size:8px}
+.search{height:39px;margin-bottom:10px;font-size:9px;padding:0 11px}
+.method-list{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:9px}
+.method-card{min-height:112px;padding:13px 14px}
+.card-title{font-size:15px;letter-spacing:-.25px;margin:13px 0 5px}
+.card-desc{font-size:9px;line-height:1.45}
+.profile-grid{gap:11px}
+.profile-card,.details{padding:18px}
+.avatar{width:48px;height:48px;font-size:23px;margin:16px 0}
+.profile-card h2{font-size:20px;letter-spacing:-.6px}
+.profile-card p,.note{font-size:9px;line-height:1.65}
+.detail{font-size:9px;padding:11px 0}
+.detail b{font-size:8px}
+.action{height:36px;padding:0 15px;font-size:9px;letter-spacing:.8px}
+.modal{width:min(510px,100%)}
+.modal-body{padding:18px}
+.modal-body h2{font-size:23px;letter-spacing:-.7px}
+.field input,.field textarea{padding:9px;font-size:10px}
+.field textarea{height:105px}
+@media(max-width:760px){
+header{height:100px}
+.layout{padding-top:10px}
+.sidebar{top:-43px}
+.menu button{height:36px;font-size:8px}
+.heading h1{font-size:29px}
+.home-grid{grid-template-columns:1fr;grid-template-rows:minmax(0,1.08fr) minmax(0,.72fr);gap:8px}
+.hero{padding:17px}
+.hero h2{font-size:clamp(39px,11.5vw,57px);letter-spacing:-2.3px;margin:13px 0}
+.hero p{font-size:8px;max-width:260px}
+.hero:after{font-size:170px;bottom:-42px}
+.panel{padding:12px}
+.panel h3{font-size:17px;margin:7px 0 5px}
+.panel p{font-size:7px}
+.stats{gap:6px}
+.stat{padding:8px}
+.stat strong{font-size:16px}
+.stat small{font-size:6px}
+.method-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.method-card{min-height:94px;padding:10px}
+.card-title{font-size:13px;margin:10px 0 4px}
+.card-desc{font-size:8px}
+.profile-card,.details{padding:11px}
+.avatar{width:40px;height:40px;font-size:19px;margin:12px 0}
+.profile-card h2{font-size:16px}
+.profile-card p,.note{font-size:7px}
+.detail{font-size:7px;padding:8px 0}
+.detail b{font-size:6px}
+.action{height:33px;padding:0 12px;font-size:8px}
+}
+@media(max-width:380px){
+.menu button{height:34px;font-size:7px}
+.hero{padding:14px}
+.hero h2{font-size:39px}
+}
+
 </style>
 </head>
 <body>
