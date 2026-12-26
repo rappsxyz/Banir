@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#080808">
 <title>Wangsaff Trash</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#080808;--panel:#111;--panel2:#171717;--line:#292929;--text:#f2f2f2;--muted:#858585;--glass:rgba(255,255,255,.045);--mono:'DM Mono',monospace;--font:'Manrope',sans-serif}
+:root{color-scheme:dark;--bg:#080808;--panel:#111;--panel2:#171717;--line:#292929;--text:#f2f2f2;--muted:#858585;--glass:rgba(255,255,255,.045);--mono:'DM Mono',monospace;--font:'Plus Jakarta Sans',sans-serif}
 *{box-sizing:border-box}
 html,body{width:100%;height:100%;margin:0;overflow:hidden}
 body{background:radial-gradient(ellipse at 75% 0%,#25252535,transparent 38%),#080808;color:var(--text);font-family:var(--font)}
@@ -108,6 +108,30 @@ main{flex:1;min-height:0}
 footer{height:30px;font-size:6px}
 }
 @media(max-height:620px) and (min-width:761px){header{height:58px}.layout{padding:10px 0}.hero{padding:22px}.hero h2{font-size:65px}.method-card{min-height:105px}}
+
+/* FLOATING BOTTOM NAV + TYPOGRAPHY REFINEMENT */
+.layout{display:block;position:relative;padding:18px 0 0}
+.sidebar{position:fixed;z-index:20;left:50%;bottom:22px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 28px);height:auto;min-height:0;padding:8px;border:1px solid rgba(255,255,255,.19);border-radius:18px;background:rgba(20,20,20,.78);backdrop-filter:blur(28px) saturate(120%);-webkit-backdrop-filter:blur(28px) saturate(120%);box-shadow:0 12px 45px #000b,inset 0 1px 0 #ffffff20}
+.side-title,.side-foot{display:none}
+.menu{display:flex;flex-direction:row;align-items:center;gap:5px}
+.menu button{width:auto;min-width:100px;height:43px;padding:0 16px;border-radius:11px;justify-content:center;gap:9px;font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:0}
+.menu button.active{background:linear-gradient(145deg,#ffffff22,#ffffff0b);border-color:#ffffff22;box-shadow:inset 0 1px 0 #ffffff17,0 3px 12px #0005}
+.menu-icon{font-size:14px;color:#c7c7c7}
+main{height:100%;min-height:0}
+.view{height:100%}
+footer{display:none}
+@media(max-width:760px){
+.layout{padding:12px 0 0;display:block}
+.sidebar{bottom:max(13px,env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 22px);padding:6px;border-radius:16px}
+.menu{gap:3px}
+.menu button{min-width:0;flex:1;height:44px;padding:0 12px;gap:6px;font-size:10px}
+.menu-icon{font-size:13px}
+main{height:100%;min-height:0;padding-bottom:0}
+}
+@media(max-width:380px){
+.menu button{padding:0 9px;font-size:9px;gap:5px}
+}
+
 </style>
 </head>
 <body>
@@ -127,8 +151,8 @@ footer{height:30px;font-size:6px}
 <main>
 <section class="view active" id="home">
 <div class="home-grid">
-<div class="hero"><div><div class="eyebrow">PRIVATE DIGITAL ARCHIVE</div><h2>WANGSAFF<br><span>TRASH.</span></h2><p>Tempat menyimpan dan melihat kumpulan methods berbasis teks. Pilih halaman melalui menu untuk mulai menjelajahi arsip.</p></div><div class="hero-bottom"><button class="action" data-go="methods">BUKA METHODS</button><div class="hero-note">ARCHIVE<br>EST. 2026</div></div></div>
-<div class="side-panels"><div class="panel"><div class="eyebrow">SYSTEM NOTE</div><h3>KEEP IT<br>PRIVATE.</h3><p>Arsip sederhana dengan tampilan gelap dan ruang kerja yang rapi.</p></div><div class="stats"><div class="stat"><small>TOTAL METHODS</small><strong id="homeCount">03</strong></div><div class="stat"><small>STATUS</small><strong>ONLINE</strong></div></div></div>
+<div class="hero"><div><div class="eyebrow">PRIVATE DIGITAL ARCHIVE</div><h2>WANGSAFF<br><span>TRASH.</span></h2><p>Tempat menyimpan dan melihat kumpulan methods berbasis teks. Pilih halaman melalui menu untuk mulai menjelajahi arsip</p></div><div class="hero-bottom"><button class="action" data-go="methods">BUKA METHODS</button><div class="hero-note">ARCHIVE<br>EST. 2026</div></div></div>
+<div class="side-panels"><div class="panel"><div class="eyebrow">SYSTEM NOTE</div><h3>KEEP IT<br>PRIVATE.</h3><p>Arsip sederhana dengan tampilan gelap dan ruang kerja yang rapi</p></div><div class="stats"><div class="stat"><small>TOTAL METHODS</small><strong id="homeCount">03</strong></div><div class="stat"><small>STATUS</small><strong>ONLINE</strong></div></div></div>
 </div>
 </section>
 <section class="view" id="methods">
