@@ -306,8 +306,8 @@ header{height:61px}
 <section class="view" id="profile">
   <div class="view-heading"><div><div class="section-label">IDENTITY / SESSION</div><h1>Profile</h1></div><span class="muted-meta">UNVERIFIED SESSION</span></div>
   <div class="profile-grid">
-    <article class="profile-card chamfer"><div class="section-label">CURRENT IDENTITY</div><div class="avatar-large">W</div><h2>Guest Visitor</h2><p>LIMITED ACCESS · ACCESO LIMITADO</p></article>
-    <article class="details-card chamfer"><div class="section-label">ACCESS RECORD</div><div class="detail"><span>Account type</span><b>GUEST VISITOR</b></div><div class="detail"><span>Permission</span><b>READ ARCHIVE</b></div><div class="detail"><span>Session</span><b>LOCAL PREVIEW</b></div><p class="note">Identity not verified. No elevated permissions granted. Sin verificación, no hay autoridad.</p></article>
+    <article class="profile-card chamfer"><div class="section-label">CURRENT IDENTITY</div><div class="avatar-large">W</div><h2 id="profileName">Guest Visitor</h2><p id="profileRole">LIMITED ACCESS · ACCESO LIMITADO</p></article>
+    <article class="details-card chamfer"><div class="section-label">ACCESS RECORD</div><div class="detail"><span>Account type</span><b>GUEST VISITOR</b></div><div class="detail"><span>Permission</span><b>READ ARCHIVE</b></div><div class="detail"><span>Session</span><b>LOCAL PREVIEW</b></div><p class="note">Authenticated session. Permissions are enforced by the API.</p><button class="secondary" id="logoutBtn">SIGN OUT</button></article>
   </div>
 </section>
 </main>
@@ -319,18 +319,57 @@ header{height:61px}
 </div></div>
 </div>
 <div class="modal-bg" id="viewer"><div class="modal"><div class="modal-inner"><div class="modal-head"><span>ARCHIVE RECORD</span><button class="close" data-close="viewer">×</button></div><div class="modal-body"><h2 id="viewTitle"></h2><div class="method-text" id="viewText"></div><div class="modal-actions"><button class="action" id="copyText">COPY TEXT</button></div></div></div></div></div>
-<div class="modal-bg" id="devModal"><div class="modal"><div class="modal-inner"><div class="modal-head"><span>ENTRY MANAGEMENT</span><button class="close" data-close="devModal">×</button></div><div class="modal-body"><h2>New Archive Entry</h2><div class="field"><label for="newTitle">ENTRY TITLE</label><input id="newTitle" maxlength="48" placeholder="Case reference title"></div><div class="field"><label for="newDesc">CASE SUMMARY</label><input id="newDesc" maxlength="90" placeholder="Short context / resumen"></div><div class="field"><label for="newContent">ARCHIVE CONTENT</label><textarea id="newContent" placeholder="Add verified documentation..."></textarea></div><p class="note">LOCAL STORAGE ONLY. Keep entries factual, relevant, and evidence-based.</p><div class="modal-actions"><button class="secondary" id="resetDemo">RESET ARCHIVE</button><button class="action" id="saveMethod">SAVE ENTRY</button></div></div></div></div></div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal-bg" id="devModal"><div class="modal"><div class="modal-inner"><div class="modal-head"><span>ENTRY MANAGEMENT</span><button class="close" data-close="devModal">×</button></div><div class="modal-body"><h2>New Archive Entry</h2><div class="field"><label for="newTitle">ENTRY TITLE</label><input id="newTitle" maxlength="48" placeholder="Case reference title"></div><div class="field"><label for="newDesc">CASE SUMMARY</label><input id="newDesc" maxlength="90" placeholder="Short context / resumen"></div><div class="field"><label for="newContent">ARCHIVE CONTENT</label><textarea id="newContent" placeholder="Add verified documentation..."></textarea></div><p class="note">DATABASE CONNECTED. Keep entries factual, relevant, and evidence-based.</p><div class="modal-actions"><button class="secondary" id="resetDemo">RESET ARCHIVE</button><button class="action" id="saveMethod">SAVE ENTRY</button></div></div></div></div></div>
+<div class="modal-bg show" id="authGate" style="z-index:40"><div class="modal"><div class="modal-inner"><div class="modal-head"><span>SECURE ACCESS / ACCESO</span><span class="muted-meta">AUTH GATE</span></div><div class="modal-body" id="authPanel"><p class="note">Connecting to archive...</p></div></div></div></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const seed=[
 {id:1,title:"METHOD 01",desc:"Pending archive documentation.",content:"ARCHIVE ENTRY 01\n\nNo documentation has been added yet.\n\nAwaiting content supplied by the archive maintainer."},
 {id:2,title:"METHOD 02",desc:"Review record awaiting content.",content:"ARCHIVE ENTRY 02\n\nNo record attached. Awaiting maintainer documentation."},
 {id:3,title:"METHOD 03",desc:"Third archive reference.",content:"ARCHIVE ENTRY 03\n\nThis record is currently empty. Add relevant documentation when ready."}
 ];
-const STORE="wangsaff-trash-preview-v1";let methods=[],activeText="",toastTimer;
+const API="https://wangsaff-trash-auth-api.rappsxyz.workers.dev";
+let methods=[],activeText="",toastTimer,authToken=sessionStorage.getItem("wt_session")||"",currentAccount=null;
 const $=id=>document.getElementById(id);
-function load(){try{const data=JSON.parse(localStorage.getItem(STORE));methods=Array.isArray(data)?data:seed.map(x=>({...x}))}catch{methods=seed.map(x=>({...x}))}}
-function save(){try{localStorage.setItem(STORE,JSON.stringify(methods));return true}catch{return false}}
+async function api(path,options={}){
+ const headers={"content-type":"application/json",...(options.headers||{})};
+ if(authToken)headers.authorization="Bearer "+authToken;
+ const res=await fetch(API+path,{...options,headers});
+ const data=await res.json().catch(()=>({error:"Invalid server response"}));
+ if(!res.ok)throw new Error(data.error||"Request failed ("+res.status+")");
+ return data;
+}
+async function loadMethods(){const data=await api("/api/methods");methods=(data.methods||[]).map(m=>({...m,desc:m.description||""}));render()}
+function showAuth(mode,message=""){
+ const panel=$("authPanel");
+ if(mode==="setup"){
+  panel.innerHTML='<div class="section-label">FIRST-TIME CONFIGURATION</div><h2>Initialize Archive</h2><p class="note">Create the first administrator account. This setup can only be completed once.</p><form id="setupForm"><div class="field"><label>ONE-TIME SETUP KEY</label><input id="setupKey" type="password" autocomplete="off" required placeholder="Paste setup key"></div><div class="field"><label>ADMIN USERNAME</label><input id="authUsername" minlength="3" maxlength="24" required autocomplete="username" placeholder="Choose username"></div><div class="field"><label>PASSWORD · MINIMUM 12 CHARACTERS</label><input id="authPassword" type="password" minlength="12" maxlength="128" required autocomplete="new-password" placeholder="Create strong password"></div><div class="modal-actions"><button class="action" type="submit">CREATE ADMIN →</button></div></form><p class="note" id="authMessage">'+esc(message)+'</p>';
+ }else{
+  panel.innerHTML='<div class="section-label">RESTRICTED ARCHIVE / ACCESO</div><h2>Sign In</h2><p class="note">Enter your account credentials to continue.</p><form id="loginForm"><div class="field"><label>USERNAME</label><input id="authUsername" minlength="3" maxlength="24" required autocomplete="username" placeholder="Username"></div><div class="field"><label>PASSWORD</label><input id="authPassword" type="password" required autocomplete="current-password" placeholder="Password"></div><div class="modal-actions"><button class="action" type="submit">AUTHENTICATE →</button></div></form><p class="note" id="authMessage">'+esc(message)+'</p>';
+ }
+}
+function setSignedIn(user){
+ currentAccount=user;$("authGate").classList.remove("show");$("profileName").textContent=user.username;$("profileRole").textContent=(user.role||"reviewer").toUpperCase()+" ACCESS · VERIFIED SESSION";
+ document.querySelectorAll(".info-pill b").forEach((el,i)=>{if(i===0)el.textContent=user.role.toUpperCase();if(i===1)el.textContent=user.role==="admin"?"FULL ARCHIVE ACCESS":"READ ONLY";if(i===2)el.textContent="AUTHENTICATED"});
+}
+async function bootAuth(){
+ try{
+  const status=await api("/api/auth/setup-status",{headers:{}});
+  if(status.setupRequired){showAuth("setup");return}
+  if(authToken){try{const me=await api("/api/auth/me");setSignedIn(me.user);await loadMethods();return}catch{authToken="";sessionStorage.removeItem("wt_session")}}
+  showAuth("login");
+ }catch(error){showAuth("login","API unavailable: "+error.message)}
+}
+$("authGate").addEventListener("submit",async e=>{
+ if(e.target.id!=="setupForm"&&e.target.id!=="loginForm")return;
+ e.preventDefault();const username=$("authUsername").value.trim(),password=$("authPassword").value,msg=$("authMessage"),submit=e.target.querySelector('button[type="submit"]),isSetup=e.target.id==="setupForm";
+ submit.disabled=true;submit.textContent="PLEASE WAIT...";
+ try{
+  if(isSetup){const key=$("setupKey").value.trim();await api("/api/auth/setup",{method:"POST",headers:{"x-setup-key":key},body:JSON.stringify({username,password})});showAuth("login","Administrator created. Silakan login.")}
+  else{const data=await api("/api/auth/login",{method:"POST",body:JSON.stringify({username,password})});authToken=data.token;sessionStorage.setItem("wt_session",authToken);setSignedIn(data.user);await loadMethods();toast("Session authenticated")}
+ }catch(error){if(msg)msg.textContent=error.message}
+ finally{if(submit.isConnected){submit.disabled=false;submit.textContent=isSetup?"CREATE ADMIN →":"AUTHENTICATE →"}}
+});
+$("logoutBtn").addEventListener("click",async()=>{try{await api("/api/auth/logout",{method:"POST"})}catch{}authToken="";currentAccount=null;sessionStorage.removeItem("wt_session");methods=[];showAuth("login","Session ended.");$("authGate").classList.add("show")});
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function render(){const q=$("searchInput").value.trim().toLowerCase();const found=methods.filter(m=>(m.title+" "+m.desc+" "+m.content).toLowerCase().includes(q));$("methodList").innerHTML=found.length?found.map(m=>'<button class="method-card chamfer" data-id="'+Number(m.id)+'"><div class="card-meta">METHOD / '+String(m.id).padStart(2,"0")+'</div><div class="card-title">'+esc(m.title)+'</div><div class="card-desc">'+esc(m.desc||"No description")+'</div></button>').join(""):'<div class="empty">NO MATCHING RECORD. No hay registros coincidentes.</div>';$("entryCount").textContent=methods.length+" METHODS";$("homeCount").textContent=String(methods.length).padStart(2,"0")}
 function go(name){const names=["home","methods","developer","profile"];const index=Math.max(0,names.indexOf(name));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));document.querySelectorAll(".nav-btn").forEach((b,i)=>b.classList.toggle("active",i===index));const nav=document.querySelector("nav");const step=(nav.clientWidth-10-9)/4+3;$("glider").style.transform="translateX("+(index*step)+"px)";if(name==="methods")render()}
@@ -345,8 +384,13 @@ document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",
 document.querySelectorAll(".modal-bg").forEach(bg=>bg.addEventListener("click",e=>{if(e.target===bg)bg.classList.remove("show")}));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal-bg").forEach(m=>m.classList.remove("show"))});
 $("copyText").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(activeText);toast("Record copied / Registro copiado")}catch{toast("Clipboard tidak tersedia")}});
-$("saveMethod").addEventListener("click",()=>{const title=$("newTitle").value.trim(),desc=$("newDesc").value.trim(),content=$("newContent").value.trim();if(!title||!content){toast("Judul dan isi wajib diisi");return}const id=methods.reduce((n,m)=>Math.max(n,Number(m.id)||0),0)+1;methods.push({id,title,desc,content});if(!save()){methods.pop();toast("Penyimpanan browser gagal");return}render();$("newTitle").value=$("newDesc").value=$("newContent").value="";$("devModal").classList.remove("show");go("methods");toast("Entry saved / Registro archivado")});
-$("resetDemo").addEventListener("click",()=>{methods=seed.map(x=>({...x}));if(!save()){toast("Penyimpanan browser gagal");return}render();toast("Archive reset / Archivo reiniciado")});
+$("saveMethod").addEventListener("click",async()=>{
+ const title=$("newTitle").value.trim(),desc=$("newDesc").value.trim(),content=$("newContent").value.trim();
+ if(!title||!content){toast("Judul dan isi wajib diisi");return}
+ try{await api("/api/methods",{method:"POST",body:JSON.stringify({title,description:desc,content})});await loadMethods();$("newTitle").value=$("newDesc").value=$("newContent").value="";$("devModal").classList.remove("show");go("methods");toast("Entry saved to database")}
+ catch(error){toast(error.message)}
+});
+$("resetDemo").addEventListener("click",()=>toast("Database reset is disabled to protect saved records."));
 // Ambient synth: generated locally with Web Audio API; no external audio file.
 const tracks=[{name:"MONOCHROME / AMBIENT 01",freq:110},{name:"DARK ROOM / AMBIENT 02",freq:130.81},{name:"AFTER HOURS / AMBIENT 03",freq:98}];let trackIndex=0,audioCtx=null,master=null,oscillators=[],playing=false;
 function setTrackLabel(){$("trackTitle").textContent=tracks[trackIndex].name}
@@ -356,7 +400,16 @@ function updatePlayer(){$("musicBar").classList.toggle("playing",playing);$("tra
 $("playMusic").addEventListener("click",()=>playing?stopAudio():startAudio());
 function changeTrack(step){trackIndex=(trackIndex+step+tracks.length)%tracks.length;setTrackLabel();if(playing){if(audioCtx){const base=tracks[trackIndex].freq;oscillators.forEach((o,i)=>o.osc.frequency.setTargetAtTime(base*[1,1.5,2.01][i],audioCtx.currentTime,.7))}}}
 $("prevTrack").addEventListener("click",()=>changeTrack(-1));$("nextTrack").addEventListener("click",()=>changeTrack(1));
-load();render();setTrackLabel();go("home");
+render();setTrackLabel();go("home");bootAuth();
 </script>
 </body>
 </html>
+<style>
+.auth-gate .modal{width:min(430px,100%)}
+.auth-gate .modal-inner{padding:20px}
+.auth-gate .modal-body h2{font:400 30px 'Pirata One',serif;letter-spacing:1px;margin:10px 0}
+.auth-gate .field input{height:42px}
+.auth-gate .action{min-width:150px}
+.auth-gate .modal-actions{justify-content:flex-start}
+#logoutBtn{margin-top:14px}
+</style>
