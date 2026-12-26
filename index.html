@@ -361,7 +361,12 @@ async function bootAuth(){
 }
 $("authGate").addEventListener("submit",async e=>{
  if(e.target.id!=="setupForm"&&e.target.id!=="loginForm")return;
- e.preventDefault();const username=$("authUsername").value.trim(),password=$("authPassword").value,msg=$("authMessage"),submit=e.target.querySelector('button[type="submit"]),isSetup=e.target.id==="setupForm";
+ e.preventDefault();
+ const username=$("authUsername").value.trim();
+ const password=$("authPassword").value;
+ const msg=$("authMessage");
+ const submit=e.target.querySelector("button[type=submit]");
+ const isSetup=e.target.id==="setupForm";
  submit.disabled=true;submit.textContent="PLEASE WAIT...";
  try{
   if(isSetup){const key=$("setupKey").value.trim();await api("/api/auth/setup",{method:"POST",headers:{"x-setup-key":key},body:JSON.stringify({username,password})});showAuth("login","Administrator created. Silakan login.")}
@@ -381,8 +386,8 @@ $("methodList").addEventListener("click",e=>{const b=e.target.closest("[data-id]
 $("searchInput").addEventListener("input",render);
 $("openDev").addEventListener("click",()=>$("devModal").classList.add("show"));
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>$ (b.dataset.close).classList.remove("show")));
-document.querySelectorAll(".modal-bg").forEach(bg=>bg.addEventListener("click",e=>{if(e.target===bg)bg.classList.remove("show")}));
-document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal-bg").forEach(m=>m.classList.remove("show"))});
+document.querySelectorAll(".modal-bg").forEach(bg=>bg.addEventListener("click",e=>{if(e.target===bg&&bg.id!=="authGate")bg.classList.remove("show")}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal-bg").forEach(m=>{if(m.id!=="authGate")m.classList.remove("show")})});
 $("copyText").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(activeText);toast("Record copied / Registro copiado")}catch{toast("Clipboard tidak tersedia")}});
 $("saveMethod").addEventListener("click",async()=>{
  const title=$("newTitle").value.trim(),desc=$("newDesc").value.trim(),content=$("newContent").value.trim();
