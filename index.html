@@ -341,38 +341,34 @@ async function api(path,options={}){
 async function loadMethods(){const data=await api("/api/methods");methods=(data.methods||[]).map(m=>({...m,desc:m.description||""}));render()}
 function showAuth(mode,message=""){
  const panel=$("authPanel");
- if(mode==="setup"){
-  panel.innerHTML='<div class="section-label">FIRST-TIME CONFIGURATION</div><h2>Initialize Archive</h2><p class="note">Create the first administrator account. This setup can only be completed once.</p><form id="setupForm"><div class="field"><label>ONE-TIME SETUP KEY</label><input id="setupKey" type="password" autocomplete="off" required placeholder="Paste setup key"></div><div class="field"><label>ADMIN USERNAME</label><input id="authUsername" minlength="3" maxlength="24" required autocomplete="username" placeholder="Choose username"></div><div class="field"><label>PASSWORD · MINIMUM 12 CHARACTERS</label><input id="authPassword" type="password" minlength="12" maxlength="128" required autocomplete="new-password" placeholder="Create strong password"></div><div class="modal-actions"><button class="action" type="submit">CREATE ADMIN →</button></div></form><p class="note" id="authMessage">'+esc(message)+'</p>';
+ if(mode==="register"){
+  panel.innerHTML='<div class="section-label">NEW ACCESS / REGISTRO</div><h2>Create Account</h2><p class="note">Register with a username and password. New accounts start with standard access.</p><form id="registerForm"><div class="field"><label>USERNAME · 3–24 CHARACTERS</label><input id="authUsername" minlength="3" maxlength="24" required autocomplete="username" placeholder="Choose username"></div><div class="field"><label>PASSWORD · MINIMUM 12 CHARACTERS</label><input id="authPassword" type="password" minlength="12" maxlength="128" required autocomplete="new-password" placeholder="Create password"></div><div class="modal-actions"><button class="action" type="submit">CREATE ACCOUNT →</button></div></form><p class="note">Already registered? <button class="text-action" id="showLogin" type="button">Sign in</button></p><p class="note" id="authMessage">'+esc(message)+'</p>';
  }else{
-  panel.innerHTML='<div class="section-label">RESTRICTED ARCHIVE / ACCESO</div><h2>Sign In</h2><p class="note">Enter your account credentials to continue.</p><form id="loginForm"><div class="field"><label>USERNAME</label><input id="authUsername" minlength="3" maxlength="24" required autocomplete="username" placeholder="Username"></div><div class="field"><label>PASSWORD</label><input id="authPassword" type="password" required autocomplete="current-password" placeholder="Password"></div><div class="modal-actions"><button class="action" type="submit">AUTHENTICATE →</button></div></form><p class="note" id="authMessage">'+esc(message)+'</p>';
+  panel.innerHTML='<div class="section-label">RESTRICTED ARCHIVE / ACCESO</div><h2>Sign In</h2><p class="note">Enter your account credentials to continue.</p><form id="loginForm"><div class="field"><label>USERNAME</label><input id="authUsername" minlength="3" maxlength="24" required autocomplete="username" placeholder="Username"></div><div class="field"><label>PASSWORD</label><input id="authPassword" type="password" required autocomplete="current-password" placeholder="Password"></div><div class="modal-actions"><button class="action" type="submit">AUTHENTICATE →</button></div></form><p class="note">No account? <button class="text-action" id="showRegister" type="button">Create account</button></p><p class="note" id="authMessage">'+esc(message)+'</p>';
  }
+ const register=$("showRegister"),login=$("showLogin");
+ if(register)register.addEventListener("click",()=>showAuth("register"));
+ if(login)login.addEventListener("click",()=>showAuth("login"));
 }
 function setSignedIn(user){
  currentAccount=user;$("authGate").classList.remove("show");$("profileName").textContent=user.username;$("profileRole").textContent=(user.role||"reviewer").toUpperCase()+" ACCESS · VERIFIED SESSION";
  document.querySelectorAll(".info-pill b").forEach((el,i)=>{if(i===0)el.textContent=user.role.toUpperCase();if(i===1)el.textContent=user.role==="admin"?"FULL ARCHIVE ACCESS":"READ ONLY";if(i===2)el.textContent="AUTHENTICATED"});
 }
 async function bootAuth(){
- try{
-  const status=await api("/api/auth/setup-status",{headers:{}});
-  if(status.setupRequired){showAuth("setup");return}
-  if(authToken){try{const me=await api("/api/auth/me");setSignedIn(me.user);await loadMethods();return}catch{authToken="";sessionStorage.removeItem("wt_session")}}
-  showAuth("login");
- }catch(error){showAuth("login","API unavailable: "+error.message)}
+ if(authToken){try{const me=await api("/api/auth/me");setSignedIn(me.user);await loadMethods();return}catch{authToken="";sessionStorage.removeItem("wt_session")}}
+ showAuth("login");
 }
 $("authGate").addEventListener("submit",async e=>{
- if(e.target.id!=="setupForm"&&e.target.id!=="loginForm")return;
+ if(!["registerForm","loginForm"].includes(e.target.id))return;
  e.preventDefault();
- const username=$("authUsername").value.trim();
- const password=$("authPassword").value;
- const msg=$("authMessage");
- const submit=e.target.querySelector("button[type=submit]");
- const isSetup=e.target.id==="setupForm";
+ const username=$("authUsername").value.trim(),password=$("authPassword").value,msg=$("authMessage"),submit=e.target.querySelector("button[type=submit]");
+ const isRegister=e.target.id==="registerForm";
  submit.disabled=true;submit.textContent="PLEASE WAIT...";
  try{
-  if(isSetup){const key=$("setupKey").value.trim();await api("/api/auth/setup",{method:"POST",headers:{"x-setup-key":key},body:JSON.stringify({username,password})});showAuth("login","Administrator created. Silakan login.")}
+  if(isRegister){await api("/api/auth/register",{method:"POST",body:JSON.stringify({username,password})});showAuth("login","Account created. Silakan login.");}
   else{const data=await api("/api/auth/login",{method:"POST",body:JSON.stringify({username,password})});authToken=data.token;sessionStorage.setItem("wt_session",authToken);setSignedIn(data.user);await loadMethods();toast("Session authenticated")}
  }catch(error){if(msg)msg.textContent=error.message}
- finally{if(submit.isConnected){submit.disabled=false;submit.textContent=isSetup?"CREATE ADMIN →":"AUTHENTICATE →"}}
+ finally{if(submit.isConnected){submit.disabled=false;submit.textContent=isRegister?"CREATE ACCOUNT →":"AUTHENTICATE →"}}
 });
 $("logoutBtn").addEventListener("click",async()=>{try{await api("/api/auth/logout",{method:"POST"})}catch{}authToken="";currentAccount=null;sessionStorage.removeItem("wt_session");methods=[];showAuth("login","Session ended.");$("authGate").classList.add("show")});
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
