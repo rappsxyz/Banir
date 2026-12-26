@@ -438,7 +438,7 @@ h1,.hero h2,.panel h3,.card-title,.profile-card h2,.modal-body h2{font-family:va
 <main>
 <section class="view active" id="home">
 <div class="home-grid">
-<div class="hero"><div><div class="eyebrow">TEXT COLLECTION / 2026</div><h2>WANGSAFF<br><span>TRASH</span></h2><p>Tempat menyimpan dan melihat kumpulan methods berbasis teks. Pilih halaman melalui menu untuk mulai menjelajahi arsip</p></div><div class="hero-bottom"><button class="action" data-go="methods">BUKA METHODS</button><div class="hero-note">ARCHIVE<br>EST. 2026</div></div></div>
+<div class="hero"><button class="home-profile" data-go="profile" aria-label="Buka profile"><span class="home-avatar">?</span><span class="home-profile-copy"><strong>Guest Visitor</strong><small>PUBLIC ACCESS</small></span><span class="home-profile-arrow">↗</span></button><div><div class="eyebrow">TEXT COLLECTION / 2026</div><h2>WANGSAFF<br><span>TRASH</span></h2><p>Tempat menyimpan dan melihat kumpulan methods berbasis teks. Pilih halaman melalui menu untuk mulai menjelajahi arsip</p></div><div class="hero-bottom"><button class="action" data-go="methods">BUKA METHODS</button><div class="hero-note">ARCHIVE<br>EST. 2026</div></div></div>
 <div class="side-panels"><div class="panel"><div class="eyebrow">WORKSPACE NOTE</div><h3>LESS NOISE<br>MORE TEXT.</h3><p>Kumpulan teks dalam satu ruang arsip yang ringkas dan mudah dijelajahi</p></div><div class="stats"><div class="stat"><small>TOTAL METHODS</small><strong id="homeCount">03</strong></div><div class="stat"><small>MODE</small><strong>LOCAL</strong></div></div></div>
 </div>
 </section>
@@ -570,5 +570,27 @@ h1,h2,h3,.hero h2,.panel h3,.card-title,.profile-card h2,.modal-body h2,.brand{f
   .panel{padding:10px}
   .panel h3{font-size:14px}
   .menu button{font-size:7px}
+}
+</style>
+<style>
+/* Compact home profile — does not change the page layout dimensions */
+.hero{position:relative}
+.home-profile{position:absolute;z-index:2;top:17px;right:17px;display:flex;align-items:center;gap:9px;padding:7px 10px 7px 7px;border:1px solid #ffffff24;background:rgba(255,255,255,.045);color:#eee;text-align:left;cursor:pointer;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.home-avatar{width:30px;height:30px;display:grid;place-items:center;background:linear-gradient(145deg,#eee,#777);color:#111;font:800 14px 'Inter',sans-serif;flex:none}
+.home-profile-copy{display:flex;flex-direction:column;gap:3px}
+.home-profile-copy strong{font:800 10px 'Inter',sans-serif;letter-spacing:-.2px}
+.home-profile-copy small{font:7px var(--mono);letter-spacing:.7px;color:#888}
+.home-profile-arrow{font:12px var(--mono);color:#888;margin-left:5px}
+.home-profile:hover{background:rgba(255,255,255,.1);border-color:#ffffff50}
+@media(max-width:760px){
+.home-profile{top:12px;right:12px;gap:7px;padding:5px 8px 5px 5px}
+.home-avatar{width:25px;height:25px;font-size:12px}
+.home-profile-copy strong{font-size:9px}
+.home-profile-copy small{font-size:6px}
+.home-profile-arrow{font-size:10px;margin-left:2px}
+}
+@media(max-width:380px){
+.home-profile{top:9px;right:9px}
+.home-profile-copy strong{font-size:8px}
 }
 </style>
